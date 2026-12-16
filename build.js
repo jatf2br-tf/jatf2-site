@@ -383,7 +383,10 @@ const num = (v, d = 2) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, 
 const sinal = (v) => v == null ? '—' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${num(Math.abs(v), 1)}%`;
 const difTxt = (d) => d >= 100 ? `Steam ${num(d / 100 + 1, 1)}× mais caro` : d > 0 ? `Steam ${sinal(d)}` : `Steam ${sinal(d)}`;
 const QCLASS = (q) => 'q-' + q.toLowerCase().replace(/[^a-z]/g, '');
-const CATIC = { 'Tintas': 'cat-tinta', 'Chaves': 'cat-chave', 'Ferramentas': 'cat-ferr', 'Kits': 'cat-kit', 'Cosméticos': 'cat-chapeu', 'Armas': 'cat-arma', 'Provocações': 'cat-taunt', 'Caixas': 'cat-caixa' };
+const CATIC = { 'Tintas': 'cat-tinta', 'Chaves': 'cat-chave', 'Ferramentas': 'cat-ferr', 'Kits': 'cat-kit', 'Cosméticos': 'cat-chapeu', 'Armas': 'cat-arma', 'Provocações': 'cat-taunt', 'Caixas': 'cat-caixa', 'Tintas de guerra': 'cat-tinta' };
+// Busca em português: palavras comuns traduzidas para o termo em inglês do nome do item
+const PT_TERMOS = [[/\bkey\b/i, 'chave'], [/\bhat\b|\bcap\b|fedora|helmet|beanie|crown/i, 'chapéu'], [/taunt/i, 'provocação dança'], [/paint/i, 'tinta'], [/\b(case|crate)\b/i, 'caixa'], [/tag/i, 'etiqueta'], [/ticket/i, 'ingresso bilhete'], [/knife/i, 'faca'], [/wrench/i, 'chave inglesa'], [/shotgun/i, 'escopeta'], [/rocket launcher/i, 'lança-foguetes lança foguetes'], [/scattergun/i, 'espingarda'], [/minigun/i, 'metralhadora giratória'], [/medi gun/i, 'arma médica'], [/sniper rifle/i, 'rifle de precisão'], [/flame ?thrower/i, 'lança-chamas lança chamas'], [/grenade launcher/i, 'lança-granadas lança granadas'], [/stickybomb/i, 'lança-bombas adesivas'], [/revolver/i, 'revólver'], [/goggles|glasses/i, 'óculos'], [/head\b/i, 'cabeça'], [/beard/i, 'barba'], [/backpack/i, 'mochila'], [/reel/i, 'rolo filme'], [/pink/i, 'rosa'], [/lime/i, 'verde limão'], [/gold/i, 'ouro dourado'], [/team spirit/i, 'espírito de equipe'], [/hue/i, 'cor'], [/kit\b/i, 'kit'], [/war paint/i, 'tinta de guerra']];
+const PT_QUAL = { Strange: 'estranho estranha', Unique: 'único única', Vintage: 'clássico', Genuine: 'genuíno', Haunted: 'assombrado', Unusual: 'incomum', "Collector's": 'de colecionador' };
 Object.assign(IC, {
   'cat-tinta': '<path d="M6 8h12v10a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z"/><path d="M6 8c0-3 12-3 12 0M12 4v4"/>',
   'cat-chave': '<circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M16 16l2-2M18 18l2-2"/>',
@@ -408,21 +411,24 @@ const linhaItem = (it) => {
   const temSteam = it.steamBRL != null;
   const dif = trocaBRL && temSteam && !ehChave ? (it.steamBRL / trocaBRL - 1) * 100 : null;
   const preco = temSteam ? it.steamBRL : trocaBRL;
-  const busca = `${it.nome} ${it.categoria} ${it.qualidade}`.toLowerCase();
-  return `<li class="item" data-id="${esc(it.id)}" data-busca="${esc(busca)}" data-q="${esc(it.qualidade)}" data-cat="${esc(it.categoria)}" data-steam="${temSteam ? it.steamBRL : ''}" data-preco="${preco ?? 0}" data-ref="${it.bptfRef ?? ''}" data-vol="${it.steamVolume24h}" data-var="${it.var7d}" data-dif="${dif == null ? '' : dif.toFixed(1)}" data-steamurl="${urlSegura(it.steamUrl)}" data-bptfurl="${urlSegura(it.bptfUrl)}">
+  const busca = [it.nome, it.nomePT, it.categoria, it.qualidade, PT_QUAL[it.qualidade], ...PT_TERMOS.filter(([re]) => re.test(it.nome)).map(([, t]) => t), it.novo ? 'novo lançamento' : ''].filter(Boolean).join(' ').toLowerCase();
+  return `<li class="item" data-id="${esc(it.id)}" data-busca="${esc(busca)}" data-q="${esc(it.qualidade)}" data-cat="${esc(it.categoria)}"${it.novo ? ' data-novo=""' : ''} data-ord="${it._ord}" data-steam="${temSteam ? it.steamBRL : ''}" data-preco="${preco ?? 0}" data-ref="${it.bptfRef ?? ''}" data-vol="${it.steamVolume24h}" data-var="${it.var7d}" data-dif="${dif == null ? '' : dif.toFixed(1)}" data-steamurl="${urlSegura(it.steamUrl)}" data-bptfurl="${urlSegura(it.bptfUrl)}">
 <button type="button" class="abrir" aria-label="Ver detalhes de ${esc(it.nome)}"></button>
 <span class="ic-item">${it.icone ? `<img src="${asset('img/itens/' + it.id + '.png')}" width="44" height="44" alt="" loading="lazy">` : ic(CATIC[it.categoria] || 'cat-caixa')}</span>
-<span class="nome"><b class="${QCLASS(it.qualidade)}">${esc(it.nome)}</b><small>${esc(it.categoria)} · ${esc(it.qualidade)}</small></span>
+<span class="nome"><b class="${QCLASS(it.qualidade)}">${esc(it.nome)}</b><small>${it.novo ? '<i class="selo-novo">Novo</i>' : ''}${it.nomePT ? esc(it.nomePT) + ' · ' : ''}${esc(it.categoria)} · ${esc(it.qualidade)}</small></span>
 <span class="col steam"><small>Steam</small>${temSteam ? `<b data-v="${it.steamBRL}">${brl(it.steamBRL)}</b><small class="liq">${it.steamVolume24h.toLocaleString('pt-BR')} vendas/dia</small>` : '<b class="fora">Fora do Mercado</b><small>só na troca</small>'}</span>
-<span class="col troca"><small>Troca</small><b data-v="${trocaBRL ?? ''}">${trocaBRL ? brl(trocaBRL) : 'varia'}</b><small>${it.bptfRef != null ? num(it.bptfRef) + ' ref' : 'por efeito'}</small></span>
+<span class="col troca"><small>Troca</small><b data-v="${trocaBRL ?? ''}">${trocaBRL ? brl(trocaBRL) : it.qualidade === 'Unusual' ? 'varia' : '—'}</b><small>${it.bptfRef != null ? num(it.bptfRef) + ' ref' : it.qualidade === 'Unusual' ? 'por efeito' : 'sem preço'}</small></span>
 <span class="col dif">${dif == null ? `<small>${ehChave ? 'Base da cotação' : temSteam ? 'Sem comparação' : 'Só na troca'}</small>` : `<svg class="bar-dif" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" rx="3" class="fundo"/><rect width="${Math.max(Math.min(Math.abs(dif), 100), 3).toFixed(0)}" height="6" rx="3" class="${dif > 0 ? 'mais' : 'menos'}"/></svg><small>${difTxt(dif)}</small>`}</span>
-<span class="col var ${it.var7d > 0 ? 'up' : it.var7d < 0 ? 'down' : ''}">${spark(it.spark)}<small>${sinal(it.var7d)} 7d</small></span>
+<span class="col var ${it.var7d > 0 ? 'up' : it.var7d < 0 ? 'down' : ''}">${it.spark && it.spark.length >= 2 ? `${spark(it.spark)}<small>${sinal(it.var7d)} 7d</small>` : '<small>histórico em formação</small>'}</span>
 <button type="button" class="fav" data-fav="${esc(it.id)}" aria-pressed="false" aria-label="Favoritar ${esc(it.nome)}">${ic('estrela')}</button>
 </li>`;
 };
 const top = (arr, f, n = 5) => [...arr].sort(f).slice(0, n);
-const destaque = (titulo, lista, val) => `<article class="dest"><h3>${titulo}</h3><ol>${lista.map((it) => `<li><button type="button" data-abrir="${esc(it.id)}"><span class="${QCLASS(it.qualidade)}">${esc(it.nome)}</span><b>${val(it)}</b></button></li>`).join('')}</ol></article>`;
+const destaque = (titulo, lista, val, vazio = 'Sem dados ainda.') => `<article class="dest"><h3>${titulo}</h3>${lista.length ? '' : `<p class="dest-vazio">${vazio}</p>`}<ol>${lista.map((it) => `<li><button type="button" data-abrir="${esc(it.id)}"><span class="${QCLASS(it.qualidade)}">${esc(it.nome)}</span><b>${val(it)}</b></button></li>`).join('')}</ol></article>`;
+// Ordem "mais vendidos": a popularidade do Mercado da Steam e, depois, as vendas do dia
+precos.itens.sort((a, b) => (a.popular ?? 1e9) - (b.popular ?? 1e9) || b.steamVolume24h - a.steamVolume24h).forEach((it, i) => { it._ord = i; });
 const comTroca = precos.itens.filter((i) => i.bptfRef != null);
+const precoItem = (i) => (i.steamBRL != null ? brl(i.steamBRL) : i.bptfRef != null ? brl(i.bptfRef * REF_BRL) : '—');
 const cats = [...new Set(precos.itens.map((i) => i.categoria))];
 const quals = [...new Set(precos.itens.map((i) => i.qualidade))];
 const atual = new Date(precos.atualizado).toLocaleString('pt-BR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
@@ -446,8 +452,9 @@ ${precos.exemplo ? '<p class="aviso-exemplo"><b>Dados de exemplo.</b> Os preços
 <section class="band alt" aria-labelledby="h-dest"><div class="w">
 <h2 id="h-dest" class="sr">Destaques</h2>
 <div class="destaques">
-${destaque('Mais vendidos na Steam', top(precos.itens.filter((i) => i.steamBRL != null), (a, b) => b.steamVolume24h - a.steamVolume24h), (i) => `${i.steamVolume24h.toLocaleString('pt-BR')}/dia`)}
-${destaque('Maiores altas em 7 dias', top(precos.itens.filter((i) => i.var7d != null), (a, b) => b.var7d - a.var7d), (i) => sinal(i.var7d))}
+${destaque('Mais vendidos na Steam', top(precos.itens.filter((i) => i.steamBRL != null), (a, b) => a._ord - b._ord), (i) => `${i.steamVolume24h.toLocaleString('pt-BR')}/dia`)}
+${destaque('Lançamentos', top(precos.itens.filter((i) => i.novo), (a, b) => a._ord - b._ord), precoItem, 'Os itens novos aparecem aqui assim que ganham preço.')}
+${destaque('Maiores altas em 7 dias', top(precos.itens.filter((i) => i.var7d != null), (a, b) => b.var7d - a.var7d), (i) => sinal(i.var7d), 'Volta quando a página tiver uma semana de histórico.')}
 ${destaque('Mais baratos na troca', top(comTroca.filter((i) => i.nome !== 'Mann Co. Supply Crate Key' && i.steamBRL != null), (a, b) => (b.steamBRL / (b.bptfRef * REF_BRL)) - (a.steamBRL / (a.bptfRef * REF_BRL))), (i) => difTxt((i.steamBRL / (i.bptfRef * REF_BRL) - 1) * 100))}
 </div>
 </div></section>
@@ -455,17 +462,18 @@ ${destaque('Mais baratos na troca', top(comTroca.filter((i) => i.nome !== 'Mann 
 <section class="band" aria-labelledby="h-tab"><div class="w">
 <div class="tab-cab"><h2 id="h-tab">Todos os itens</h2><p class="nota">Toque num item para ver o histórico de 90 dias.</p></div>
 <div class="ferramentas">
-<label class="campo-busca"><span class="sr">Buscar item</span>${ic('busca')}<input id="busca" type="search" placeholder="Buscar item: Team Captain, chave, Conga..." autocomplete="off"></label>
+<label class="campo-busca"><span class="sr">Buscar item</span>${ic('busca')}<input id="busca" type="search" placeholder="Buscar: chave, Team Captain, provocação, tinta rosa..." autocomplete="off"></label>
 <div class="linha-filtros">
-<div class="chips" role="group" aria-label="Categoria"><button type="button" class="chip on" data-cat="">Todos</button>${cats.map((c) => `<button type="button" class="chip" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}<button type="button" class="chip" data-cat="__fav">${ic('estrela')}Favoritos</button></div>
+<div class="chips" role="group" aria-label="Categoria"><button type="button" class="chip on" data-cat="">Todos</button>${cats.map((c) => `<button type="button" class="chip" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}${precos.itens.some((i) => i.novo) ? '<button type="button" class="chip" data-cat="__novo">Lançamentos</button>' : ''}<button type="button" class="chip" data-cat="__fav">${ic('estrela')}Favoritos</button></div>
 <label class="sel">Qualidade<select id="qualidade"><option value="">Todas</option>${quals.map((q) => `<option>${esc(q)}</option>`).join('')}</select></label>
 <label class="sel">Ordenar<select id="ordem"><option value="vol">Mais vendidos</option><option value="steam-desc">Mais caros</option><option value="steam-asc">Mais baratos</option><option value="var">Maior alta 7d</option><option value="dif">Maior diferença Steam × troca</option></select></label>
 <div class="moeda" role="group" aria-label="Mostrar valores em"><button type="button" data-moeda="brl" aria-pressed="true">R$</button><button type="button" data-moeda="ref" aria-pressed="false">ref</button><button type="button" data-moeda="usd" aria-pressed="false">US$</button><button type="button" data-moeda="chave" aria-pressed="false">chaves</button></div>
 </div>
 </div>
+<p class="nota limite-dados">A lista traz os 120 itens mais populares da Steam, os lançamentos e clássicos da comunidade, não o Mercado inteiro: a Steam limita as consultas. Preços atualizados uma vez por dia. <a href="#h-metodo">Entenda</a></p>
 <p class="nota" aria-live="polite" id="contagem">${precos.itens.length} itens</p>
 <ol class="itens" id="itens" data-refbrl="${REF_BRL}" data-chaveref="${precos.chave.bptfRef}" data-usdbrl="${precos.chave.steamUSD ? precos.chave.steamUSD / precos.chave.steamBRL : ''}">
-${top(precos.itens, (a, b) => b.steamVolume24h - a.steamVolume24h, 999).map(linhaItem).join('\n')}
+${precos.itens.map(linhaItem).join('\n')}
 </ol>
 <div class="mais-wrap"><button type="button" id="mais" class="btn sec" hidden>Mostrar mais</button></div>
 <p id="vazio" class="vazio-busca" hidden>Nenhum item encontrado. Não achou o que procura? Pede no Discord que a gente adiciona.</p>
@@ -494,7 +502,8 @@ ${top(precos.itens, (a, b) => b.steamVolume24h - a.steamVolume24h, 999).map(linh
 
 <section class="band alt cta-com" aria-labelledby="h-cta"><div class="w dois">
 <div class="bloco"><h2 id="h-cta">Troca com a galera</h2><p class="lead">Quer saber se o preço é justo, achar alguém pra trocar ou mostrar seu unusual novo? A resenha acontece no Discord da JATF2.</p><div class="acoes">${btnDiscord()}</div></div>
-<div class="bloco"><h3>De onde vêm os números</h3><ul class="lista-ok"><li>Steam: preço mediano de venda em reais e vendas nas últimas 24 horas, do Mercado da Comunidade</li><li>Troca: preço sugerido pelo backpack.tf, convertido em reais pela chave do dia</li><li>Dólar: pela cotação que a própria Steam usa, comparando o preço da chave em reais e em dólar</li><li>Histórico: guardado pela JATF2 a cada atualização</li></ul><p class="nota">Preço é referência, não recomendação de compra ou venda. Dados de mercado da Steam e da comunidade do backpack.tf, sem vínculo com a Valve.</p></div>
+<div class="bloco" id="h-metodo"><h3>De onde vêm os números</h3><ul class="lista-ok"><li>Steam: preço mediano de venda em reais e vendas nas últimas 24 horas, do Mercado da Comunidade</li><li>Troca: preço sugerido pelo backpack.tf, convertido em reais pela chave do dia</li><li>Dólar: pela cotação que a própria Steam usa, comparando o preço da chave em reais e em dólar</li><li>Histórico: guardado pela JATF2 a cada atualização</li></ul>
+<h3>Por que nem todo item aparece</h3><ul class="lista-ok"><li>A Steam não oferece uma lista completa de preços e limita quantas consultas cada site pode fazer por minuto. Por isso a página acompanha uma seleção, não o Mercado inteiro</li><li>A seleção junta os 120 itens mais populares do Mercado no dia, os 15 lançamentos mais recentes e clássicos escolhidos pela JATF2</li><li>Os preços são atualizados uma vez por dia, de manhã. Durante o dia o valor real no Mercado pode mudar</li><li>Itens fora do Mercado (como muitas provocações) mostram só o preço da troca. Unusuals e tintas de guerra variam por efeito e desgaste, então podem aparecer sem preço de troca</li></ul><p class="nota">Preço é referência, não recomendação de compra ou venda. Dados de mercado da Steam e da comunidade do backpack.tf, sem vínculo com a Valve.</p></div>
 </div></section>
 
 <dialog id="det" class="det" aria-labelledby="det-nome">

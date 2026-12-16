@@ -45,13 +45,13 @@
       const q = norm(busca.value.trim());
       const termos = q.split(/\s+/).filter(Boolean);
       const ql = qual.value;
-      const chave = { vol: (a) => -a.dataset.vol, 'steam-desc': (a) => -a.dataset.preco, 'steam-asc': (a) => +a.dataset.preco, var: (a) => -a.dataset.var, dif: (a) => (a.dataset.dif === '' ? Infinity : -Math.abs(a.dataset.dif)) }[ordem.value];
+      const chave = { vol: (a) => +a.dataset.ord, 'steam-desc': (a) => -a.dataset.preco, 'steam-asc': (a) => +a.dataset.preco, var: (a) => -a.dataset.var, dif: (a) => (a.dataset.dif === '' ? Infinity : -Math.abs(a.dataset.dif)) }[ordem.value];
       linhas.sort((a, b) => chave(a) - chave(b)).forEach((li) => lista.append(li));
       let n = 0;
       for (const li of linhas) {
         const ok = termos.every((t) => li.dataset.busca.includes(t))
           && (!ql || li.dataset.q === ql)
-          && (!cat || (cat === '__fav' ? favs.has(li.dataset.id) : li.dataset.cat === cat));
+          && (!cat || (cat === '__fav' ? favs.has(li.dataset.id) : cat === '__novo' ? 'novo' in li.dataset : li.dataset.cat === cat));
         if (ok) n++;
         li.hidden = !ok || n > limite;
       }

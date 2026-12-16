@@ -12,7 +12,7 @@ concurrency: precos
 jobs:
   precos:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -26,4 +26,5 @@ jobs:
           git config user.name "jatf2-bot"
           git config user.email "jatf2-bot@users.noreply.github.com"
           git add src/data/precos.json src/data/historico.json
+          if [ -d src/assets/img/itens ]; then git add src/assets/img/itens; fi
           git diff --cached --quiet || (git commit -m "Atualiza preços" && git push)
