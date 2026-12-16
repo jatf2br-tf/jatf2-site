@@ -120,14 +120,16 @@ for (const it of lista) {
   let steam;
   try { steam = await precoSteam(it.nome); } catch (e) { console.warn(it.nome, e.message); await espera(4000); continue; }
   await espera(3500);
-  if (!Number.isFinite(steam.brl)) { console.warn('Sem preço na Steam (nome certo?):', it.nome); continue; }
   const { q, idx, base } = qualidade(it.nome);
   const id = slug(it.nome);
+  const temSteam = Number.isFinite(steam.brl);
   if (it.nome === CHAVE) chaveBRL = steam.brl;
   const ref = it.nome === CHAVE ? chaveRef : (q === 'Unusual' ? null : precoTroca(bp, chaveRef, base, idx));
+  // Muitos itens (provocações e chapéus da loja) não são vendidos no Mercado: ficam só com o preço da troca.
+  if (!temSteam && ref == null) { console.warn('Sem preço na Steam nem no backpack.tf (nome certo?):', it.nome); continue; }
   saida.push({
     id, nome: it.nome, qualidade: q, categoria: it.categoria || categoria(it.nome, ''),
-    steamBRL: steam.brl, steamVolume24h: steam.volume,
+    steamBRL: temSteam ? steam.brl : null, steamVolume24h: temSteam ? steam.volume : 0,
     bptfRef: ref != null ? Math.round(ref * 100) / 100 : null,
     icone: fs.existsSync(path.join(DIR_ICONES, `${id}.png`)),
     steamUrl: `https://steamcommunity.com/market/listings/440/${encodeURIComponent(it.nome)}`,
@@ -166,7 +168,8 @@ const varDias = (serie, d) => {
   return atual != null && antes ? Math.round((atual / antes - 1) * 1000) / 10 : null;
 };
 for (const it of saida) {
-  const s = hist.itens[it.id].steam;
+  // sem Steam, a variação e o minigráfico usam o preço da troca
+  const s = it.steamBRL != null ? hist.itens[it.id].steam : hist.itens[it.id].ref;
   it.var7d = varDias(s, 7); it.var30d = varDias(s, 30);
   it.spark = s.slice(-30).filter((v) => v != null);
 }
