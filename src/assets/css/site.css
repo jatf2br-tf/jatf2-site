@@ -353,8 +353,8 @@ td.n,th.n{text-align:right;font-family:var(--numero);font-weight:700;white-space
 .item .col b{font-family:var(--numero);font-size:18px;color:var(--giz);white-space:nowrap}
 .item .col.troca b{color:var(--dourado)}
 .item .col.steam b{color:var(--azul-claro)}
-.barra{width:100%;height:6px;display:block}
-.barra .fundo{fill:var(--aco)}.barra .mais{fill:var(--dourado)}.barra .menos{fill:var(--azul-claro)}
+svg.bar-dif{width:100%;height:6px;display:block}
+svg.bar-dif .fundo{fill:var(--aco)}svg.bar-dif .mais{fill:var(--dourado)}svg.bar-dif .menos{fill:var(--azul-claro)}
 .item .col.var{color:var(--cinza)}
 .item .col.var.up .spark,.item .col.var.up small{color:var(--verde)}
 .item .col.var.down .spark,.item .col.var.down small{color:var(--red)}
@@ -409,7 +409,7 @@ td.n,th.n{text-align:right;font-family:var(--numero);font-weight:700;white-space
 .mais-wrap{display:flex;justify-content:center}
 .item{padding-block:8px}
 .item .col.dif{min-width:0}
-.item .col.dif .barra{min-width:60px}
+.item .col.dif svg.bar-dif{min-width:60px}
 @media (max-width:900px){
   .ferramentas{position:static}
   .linha-filtros{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
