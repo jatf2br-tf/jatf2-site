@@ -1,0 +1,29 @@
+# Atualiza os preços todo dia às 6h (Brasília) ou pelo botão "Run workflow".
+# Precisa do segredo BACKPACK_TF_KEY. Para o site republicar sozinho, o projeto
+# do Cloudflare Pages precisa estar ligado a este repositório do GitHub.
+name: Atualizar preços
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: precos
+jobs:
+  precos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/atualizar-precos.mjs
+        env:
+          BACKPACK_TF_KEY: ${{ secrets.BACKPACK_TF_KEY }}
+      - name: Salvar se mudou
+        run: |
+          git config user.name "jatf2-bot"
+          git config user.email "jatf2-bot@users.noreply.github.com"
+          git add src/data/precos.json src/data/historico.json src/assets/img/itens
+          git diff --cached --quiet || (git commit -m "Atualiza preços" && git push)
