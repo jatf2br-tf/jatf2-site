@@ -19,7 +19,7 @@ const ARQ_HIST = path.join(RAIZ, 'src/data/historico.json');
 const DIR_ICONES = path.join(RAIZ, 'src/assets/img/itens');
 const KEY = process.env.BACKPACK_TF_KEY;
 if (!KEY) throw new Error('Falta o segredo BACKPACK_TF_KEY no GitHub (Settings > Secrets and variables > Actions).');
-const QTD = Number(process.env.QTD_ITENS || 150);   // quantos itens populares acompanhar
+const QTD = Number(process.env.QTD_ITENS || 300);   // limite de segurança de itens por rodada
 const DIAS_HIST = 365;
 const CHAVE = 'Mann Co. Supply Crate Key';
 const UA = { 'User-Agent': 'JATF2-precos/1.0 (+https://jatf2.pages.dev)' };
@@ -57,15 +57,13 @@ function categoria(nome, tipo = '') {
 }
 
 // ---------- Steam ----------
-async function populares(qtd) {
-  const itens = [];
-  for (let start = 0; start < qtd; start += 100) {
-    const d = await pegar(`https://steamcommunity.com/market/search/render/?appid=440&norender=1&sort_column=popular&sort_dir=desc&count=100&start=${start}`);
-    for (const r of d.results || []) itens.push({ nome: r.hash_name, tipo: r.asset_description?.type || '', icone: r.asset_description?.icon_url || '', ofertas: r.sell_listings });
-    await espera(4000);
-  }
-  if (!itens.some((i) => i.nome === CHAVE)) itens.unshift({ nome: CHAVE, tipo: 'Tool', icone: '', ofertas: 0 });
-  return itens.slice(0, qtd);
+// A Steam tirou a busca de "itens mais populares" do Mercado. A lista de itens
+// acompanhados fica em data/itens-precos.json: é só acrescentar ou tirar itens lá.
+// O nome tem que ser igual ao do Mercado da Steam (em inglês). Nome errado é ignorado.
+function listaItens() {
+  const lista = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/itens-precos.json'), 'utf8'));
+  if (!lista.some((i) => i.nome === CHAVE)) lista.unshift({ nome: CHAVE, categoria: 'Chaves' });
+  return lista.slice(0, QTD);
 }
 async function precoSteam(nome, moeda = 7) {
   // currency=7 = Real brasileiro, currency=1 = Dólar americano
@@ -113,7 +111,7 @@ async function icone(id, iconUrl) {
 
 // ---------- execução ----------
 const hoje = new Date().toISOString().slice(0, 10);
-const lista = await populares(QTD);
+const lista = listaItens();
 const { itens: bp, chaveRef } = await backpack();
 const saida = [];
 let chaveBRL = null;
@@ -122,16 +120,16 @@ for (const it of lista) {
   let steam;
   try { steam = await precoSteam(it.nome); } catch (e) { console.warn(it.nome, e.message); await espera(4000); continue; }
   await espera(3500);
-  if (!Number.isFinite(steam.brl)) continue;
+  if (!Number.isFinite(steam.brl)) { console.warn('Sem preço na Steam (nome certo?):', it.nome); continue; }
   const { q, idx, base } = qualidade(it.nome);
   const id = slug(it.nome);
   if (it.nome === CHAVE) chaveBRL = steam.brl;
   const ref = it.nome === CHAVE ? chaveRef : (q === 'Unusual' ? null : precoTroca(bp, chaveRef, base, idx));
   saida.push({
-    id, nome: it.nome, qualidade: q, categoria: categoria(it.nome, it.tipo),
+    id, nome: it.nome, qualidade: q, categoria: it.categoria || categoria(it.nome, ''),
     steamBRL: steam.brl, steamVolume24h: steam.volume,
     bptfRef: ref != null ? Math.round(ref * 100) / 100 : null,
-    icone: await icone(id, it.icone),
+    icone: fs.existsSync(path.join(DIR_ICONES, `${id}.png`)),
     steamUrl: `https://steamcommunity.com/market/listings/440/${encodeURIComponent(it.nome)}`,
     bptfUrl: `https://backpack.tf/stats/${encodeURIComponent(q)}/${encodeURIComponent(base)}/Tradable/Craftable`,
   });
