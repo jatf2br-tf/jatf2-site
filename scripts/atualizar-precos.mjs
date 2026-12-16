@@ -76,9 +76,16 @@ async function precoSteam(nome, moeda = 7) {
 
 // ---------- backpack.tf ----------
 async function backpack() {
-  if (!KEY) { console.warn('Sem BACKPACK_TF_KEY: preços de troca ficam vazios'); return { itens: null, chaveRef: null }; }
-  const [p, c] = [await pegar(`https://backpack.tf/api/IGetPrices/v4?raw=1&key=${encodeURIComponent(KEY)}`), await pegar(`https://backpack.tf/api/IGetCurrencies/v1?key=${encodeURIComponent(KEY)}`)];
-  return { itens: p.response?.items || null, chaveRef: c.response?.currencies?.keys?.price?.value ?? null };
+  // WebAPI key (parâmetro "key"), NÃO o token de usuário. A resposta pode vir dentro de "response" ou não.
+  const p = await pegar(`https://backpack.tf/api/IGetPrices/v4?raw=1&key=${encodeURIComponent(KEY)}`);
+  const c = await pegar(`https://backpack.tf/api/IGetCurrencies/v1?key=${encodeURIComponent(KEY)}`);
+  const pr = p.response ?? p;
+  const cr = c.response ?? c;
+  if (pr.success === 0 || cr.success === 0) throw new Error(`backpack.tf recusou: ${pr.message || cr.message}`);
+  const moedas = cr.currencies;
+  const chave = Array.isArray(moedas) ? moedas.find((m) => m.name === 'Mann Co. Supply Crate Key' || m.single === 'key') : moedas?.keys;
+  const chaveRef = chave?.price?.value_raw ?? chave?.price?.value ?? null;
+  return { itens: pr.items || null, chaveRef };
 }
 function precoTroca(bp, chaveRef, base, idx) {
   const reg = bp?.[base]?.prices?.[idx]?.Tradable?.Craftable;
