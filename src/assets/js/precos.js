@@ -45,7 +45,7 @@
       const q = norm(busca.value.trim());
       const termos = q.split(/\s+/).filter(Boolean);
       const ql = qual.value;
-      const chave = { vol: (a) => -a.dataset.vol, 'steam-desc': (a) => -a.dataset.steam, 'steam-asc': (a) => +a.dataset.steam, var: (a) => -a.dataset.var, dif: (a) => (a.dataset.dif === '' ? Infinity : -Math.abs(a.dataset.dif)) }[ordem.value];
+      const chave = { vol: (a) => -a.dataset.vol, 'steam-desc': (a) => -a.dataset.preco, 'steam-asc': (a) => +a.dataset.preco, var: (a) => -a.dataset.var, dif: (a) => (a.dataset.dif === '' ? Infinity : -Math.abs(a.dataset.dif)) }[ordem.value];
       linhas.sort((a, b) => chave(a) - chave(b)).forEach((li) => lista.append(li));
       let n = 0;
       for (const li of linhas) {
@@ -120,7 +120,7 @@
       const steam = h.steam;
       const troca = h.ref ? h.ref.map((r, i) => (r == null || hist.chaveBRL[i] == null ? null : r * (hist.chaveBRL[i] / CHAVE_REF))) : null;
       const todos = steam.concat(troca || []).filter((v) => v != null);
-      if (todos.length < 2 || steam.filter((v) => v != null).length < 2) { const t = el('text', { x: w / 2, y: H / 2, class: 'eixo', 'text-anchor': 'middle' }); t.textContent = 'Histórico em formação: volte em alguns dias'; svg.append(t); return; }
+      if (todos.length < 2 || hist.datas.length < 2) { const t = el('text', { x: w / 2, y: H / 2, class: 'eixo', 'text-anchor': 'middle' }); t.textContent = 'Histórico em formação: volte em alguns dias'; svg.append(t); return; }
       let min = Math.min(...todos), max = Math.max(...todos);
       const folga = (max - min) * 0.1 || max * 0.1; min = Math.max(0, min - folga); max += folga;
       const x = (i) => pad.l + (i / Math.max(steam.length - 1, 1)) * (w - pad.l - pad.r);
@@ -182,18 +182,19 @@
       t.textContent = nome.textContent; t.className = nome.className;
       document.getElementById('det-sub').textContent = li.querySelector('.nome small').textContent;
       document.getElementById('det-ic').replaceChildren(li.querySelector('.ic-item').firstElementChild.cloneNode(true));
-      const steam = Number(li.dataset.steam);
+      const steam = li.dataset.steam === '' ? null : Number(li.dataset.steam);
       const ref = li.dataset.ref === '' ? null : Number(li.dataset.ref);
       const trocaBRL = ref == null ? null : ref * REF_BRL;
-      document.getElementById('det-steam').textContent = emMoeda(steam);
-      document.getElementById('det-liq').textContent = `Vendendo, você recebe ~${fmtBRL.format(steam / 1.15)}`;
+      document.getElementById('det-steam').textContent = steam == null ? 'Fora do Mercado' : emMoeda(steam);
+      document.getElementById('det-liq').textContent = steam == null ? 'Este item não é vendido no Mercado da Steam' : `Vendendo, você recebe ~${fmtBRL.format(steam / 1.15)}`;
       document.getElementById('det-troca').textContent = trocaBRL == null ? 'Varia' : emMoeda(trocaBRL);
       document.getElementById('det-ref').textContent = ref == null ? 'Unusual: o preço depende do efeito' : `${fmt2.format(ref)} ref · ${fmt2.format(ref / CHAVE_REF)} chaves`;
       const dif = li.dataset.dif === '' ? null : Number(li.dataset.dif);
       document.getElementById('det-dif').textContent = dif == null ? '—' : dif >= 100 ? `${fmt2.format(dif / 100 + 1).replace(/0$/, '')}×` : `Steam ${sinal(dif)}`;
-      document.getElementById('det-dif-txt').textContent = dif == null ? 'Sem preço de troca' : dif > 0 ? 'Sai mais barato na troca' : 'Sai mais barato na Steam';
+      document.getElementById('det-dif-txt').textContent = dif == null ? (steam == null ? 'Só existe na troca' : 'Sem preço de troca') : dif > 0 ? 'Sai mais barato na troca' : 'Sai mais barato na Steam';
       const linkS = li.dataset.steamurl, linkB = li.dataset.bptfurl;
       document.getElementById('det-steam-url').href = linkS;
+      document.getElementById('det-steam-url').hidden = steam == null;
       document.getElementById('det-bptf-url').href = linkB;
       document.getElementById('det-bptf-url').hidden = ref == null;
       svg.replaceChildren(); tip.hidden = true;
