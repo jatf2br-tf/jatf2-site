@@ -383,8 +383,9 @@ const num = (v, d = 2) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, 
 const sinal = (v) => v == null ? '—' : `${v > 0 ? '+' : v < 0 ? '−' : ''}${num(Math.abs(v), 1)}%`;
 const difTxt = (d) => d >= 100 ? `Steam ${num(d / 100 + 1, 1)}× mais caro` : d > 0 ? `Steam ${sinal(d)}` : `Steam ${sinal(d)}`;
 const QCLASS = (q) => 'q-' + q.toLowerCase().replace(/[^a-z]/g, '');
-const CATIC = { 'Chaves': 'cat-chave', 'Ferramentas': 'cat-ferr', 'Kits': 'cat-kit', 'Cosméticos': 'cat-chapeu', 'Armas': 'cat-arma', 'Provocações': 'cat-taunt', 'Caixas': 'cat-caixa' };
+const CATIC = { 'Tintas': 'cat-tinta', 'Chaves': 'cat-chave', 'Ferramentas': 'cat-ferr', 'Kits': 'cat-kit', 'Cosméticos': 'cat-chapeu', 'Armas': 'cat-arma', 'Provocações': 'cat-taunt', 'Caixas': 'cat-caixa' };
 Object.assign(IC, {
+  'cat-tinta': '<path d="M6 8h12v10a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z"/><path d="M6 8c0-3 12-3 12 0M12 4v4"/>',
   'cat-chave': '<circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M16 16l2-2M18 18l2-2"/>',
   'cat-ferr': '<path d="M4 7h11l5 5-5 5H4z"/><circle cx="8" cy="12" r="1.5"/>',
   'cat-kit': '<rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V5h6v2M12 11v4M10 13h4"/>',

@@ -55,13 +55,13 @@ A página de preços lê `src/data/precos.json` e `src/data/historico.json`. Hoj
 3. **Guarde a chave no GitHub**, em Settings › Secrets and variables › Actions › New repository secret, com o nome `BACKPACK_TF_KEY`. Ela nunca vai para o site.
 4. **Rode a primeira coleta** em Actions › Atualizar preços › Run workflow.
 
-A coleta leva de 10 a 15 minutos. Depois disso, ela roda sozinha todo dia às 6h.
+A coleta leva uns 5 minutos. Depois disso, ela roda sozinha todo dia às 6h.
 
 A cada rodada, a coleta faz três coisas:
 
-- Pega os 150 itens mais negociados do TF2 no Mercado da Steam, com preço em reais e vendas do dia. Para mudar a quantidade, ajuste `QTD_ITENS`.
+- Busca na Steam o preço em reais e as vendas do dia de cada item da lista `data/itens-precos.json`. Para acompanhar outro item, acrescente o nome exatamente como aparece no Mercado da Steam (em inglês). Nome errado é ignorado e aparece no registro da rodada.
 - Pega o preço de troca e o valor da chave no backpack.tf.
-- Guarda o dia no histórico, que mantém até 1 ano, e baixa o ícone de cada item novo para o próprio site.
+- Guarda o dia no histórico, que mantém até 1 ano, e usa o ícone da categoria de cada item.
 
 Na primeira coleta real, o histórico de exemplo é descartado e o histórico de verdade começa do zero. Os gráficos de 7 e 30 dias aparecem conforme os dias passam.
 
