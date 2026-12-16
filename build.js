@@ -405,15 +405,17 @@ const spark = (serie) => {
 const linhaItem = (it) => {
   const trocaBRL = it.bptfRef != null ? it.bptfRef * REF_BRL : null;
   const ehChave = it.nome === 'Mann Co. Supply Crate Key';
-  const dif = trocaBRL && !ehChave ? (it.steamBRL / trocaBRL - 1) * 100 : null;
+  const temSteam = it.steamBRL != null;
+  const dif = trocaBRL && temSteam && !ehChave ? (it.steamBRL / trocaBRL - 1) * 100 : null;
+  const preco = temSteam ? it.steamBRL : trocaBRL;
   const busca = `${it.nome} ${it.categoria} ${it.qualidade}`.toLowerCase();
-  return `<li class="item" data-id="${esc(it.id)}" data-busca="${esc(busca)}" data-q="${esc(it.qualidade)}" data-cat="${esc(it.categoria)}" data-steam="${it.steamBRL}" data-ref="${it.bptfRef ?? ''}" data-vol="${it.steamVolume24h}" data-var="${it.var7d}" data-dif="${dif == null ? '' : dif.toFixed(1)}" data-steamurl="${urlSegura(it.steamUrl)}" data-bptfurl="${urlSegura(it.bptfUrl)}">
+  return `<li class="item" data-id="${esc(it.id)}" data-busca="${esc(busca)}" data-q="${esc(it.qualidade)}" data-cat="${esc(it.categoria)}" data-steam="${temSteam ? it.steamBRL : ''}" data-preco="${preco ?? 0}" data-ref="${it.bptfRef ?? ''}" data-vol="${it.steamVolume24h}" data-var="${it.var7d}" data-dif="${dif == null ? '' : dif.toFixed(1)}" data-steamurl="${urlSegura(it.steamUrl)}" data-bptfurl="${urlSegura(it.bptfUrl)}">
 <button type="button" class="abrir" aria-label="Ver detalhes de ${esc(it.nome)}"></button>
 <span class="ic-item">${it.icone ? `<img src="${asset('img/itens/' + it.id + '.png')}" width="44" height="44" alt="" loading="lazy">` : ic(CATIC[it.categoria] || 'cat-caixa')}</span>
 <span class="nome"><b class="${QCLASS(it.qualidade)}">${esc(it.nome)}</b><small>${esc(it.categoria)} · ${esc(it.qualidade)}</small></span>
-<span class="col steam"><small>Steam</small><b data-v="${it.steamBRL}">${brl(it.steamBRL)}</b><small class="liq">${it.steamVolume24h.toLocaleString('pt-BR')} vendas/dia</small></span>
+<span class="col steam"><small>Steam</small>${temSteam ? `<b data-v="${it.steamBRL}">${brl(it.steamBRL)}</b><small class="liq">${it.steamVolume24h.toLocaleString('pt-BR')} vendas/dia</small>` : '<b class="fora">Fora do Mercado</b><small>só na troca</small>'}</span>
 <span class="col troca"><small>Troca</small><b data-v="${trocaBRL ?? ''}">${trocaBRL ? brl(trocaBRL) : 'varia'}</b><small>${it.bptfRef != null ? num(it.bptfRef) + ' ref' : 'por efeito'}</small></span>
-<span class="col dif">${dif == null ? `<small>${ehChave ? 'Base da cotação' : 'Sem comparação'}</small>` : `<svg class="barra" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" rx="3" class="fundo"/><rect width="${Math.max(Math.min(Math.abs(dif), 100), 3).toFixed(0)}" height="6" rx="3" class="${dif > 0 ? 'mais' : 'menos'}"/></svg><small>${difTxt(dif)}</small>`}</span>
+<span class="col dif">${dif == null ? `<small>${ehChave ? 'Base da cotação' : temSteam ? 'Sem comparação' : 'Só na troca'}</small>` : `<svg class="barra" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="6" rx="3" class="fundo"/><rect width="${Math.max(Math.min(Math.abs(dif), 100), 3).toFixed(0)}" height="6" rx="3" class="${dif > 0 ? 'mais' : 'menos'}"/></svg><small>${difTxt(dif)}</small>`}</span>
 <span class="col var ${it.var7d > 0 ? 'up' : it.var7d < 0 ? 'down' : ''}">${spark(it.spark)}<small>${sinal(it.var7d)} 7d</small></span>
 <button type="button" class="fav" data-fav="${esc(it.id)}" aria-pressed="false" aria-label="Favoritar ${esc(it.nome)}">${ic('estrela')}</button>
 </li>`;
@@ -444,9 +446,9 @@ ${precos.exemplo ? '<p class="aviso-exemplo"><b>Dados de exemplo.</b> Os preços
 <section class="band alt" aria-labelledby="h-dest"><div class="w">
 <h2 id="h-dest" class="sr">Destaques</h2>
 <div class="destaques">
-${destaque('Mais vendidos na Steam', top(precos.itens, (a, b) => b.steamVolume24h - a.steamVolume24h), (i) => `${i.steamVolume24h.toLocaleString('pt-BR')}/dia`)}
-${destaque('Maiores altas em 7 dias', top(precos.itens, (a, b) => b.var7d - a.var7d), (i) => sinal(i.var7d))}
-${destaque('Mais baratos na troca', top(comTroca.filter((i) => i.nome !== 'Mann Co. Supply Crate Key'), (a, b) => (b.steamBRL / (b.bptfRef * REF_BRL)) - (a.steamBRL / (a.bptfRef * REF_BRL))), (i) => difTxt((i.steamBRL / (i.bptfRef * REF_BRL) - 1) * 100))}
+${destaque('Mais vendidos na Steam', top(precos.itens.filter((i) => i.steamBRL != null), (a, b) => b.steamVolume24h - a.steamVolume24h), (i) => `${i.steamVolume24h.toLocaleString('pt-BR')}/dia`)}
+${destaque('Maiores altas em 7 dias', top(precos.itens.filter((i) => i.var7d != null), (a, b) => b.var7d - a.var7d), (i) => sinal(i.var7d))}
+${destaque('Mais baratos na troca', top(comTroca.filter((i) => i.nome !== 'Mann Co. Supply Crate Key' && i.steamBRL != null), (a, b) => (b.steamBRL / (b.bptfRef * REF_BRL)) - (a.steamBRL / (a.bptfRef * REF_BRL))), (i) => difTxt((i.steamBRL / (i.bptfRef * REF_BRL) - 1) * 100))}
 </div>
 </div></section>
 
