@@ -424,3 +424,4 @@ td.n,th.n{text-align:right;font-family:var(--numero);font-weight:700;white-space
 }
 .spark.vazio{font-size:12px;color:var(--cinza)}
 .ic-item img{width:40px;height:40px;object-fit:contain}
+.item .col b.fora{font-family:var(--texto);font-size:15px;color:var(--cinza)}
