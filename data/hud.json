@@ -1,0 +1,53 @@
+{
+  "status": "disponivel",
+  "versao": "v1.0",
+  "download": "https://github.com/jatf2br-tf/jatf2-hud/releases/download/v1.0/JATF2_HUD_v1.zip",
+  "sha256": "a46e0cce985f842660ee69db90bc276f2b3ac2c8cf6f515c0e2614b30698e44e",
+  "tamanho": "232 KB",
+  "resumo": "HUD competitiva com a identidade da JATF2, feita a partir da voidHUD: números em Chakra Petch, vida dentro do losango e fundo grafite translúcido. Pensada pra jogar, assistir demos e transmitir.",
+  "destaques": [
+    "Vida dentro do losango da marca, que fica vermelho quando você tá quase caindo",
+    "Munição grande e legível, com a reserva em amarelo",
+    "Menu principal com logo, divisas e o link do Discord",
+    "Painel Atalhos da HUD: modo casual ou comp, recarregar HUD, net graph, dano na tela, som de acerto, arma menor, campo da arma, volumes e cor do dano, tudo sem console",
+    "Seleção de classe e killfeed nas cores da JATF2"
+  ],
+  "instalacao": [
+    "Feche o TF2",
+    "Clique em Baixar v1.0. Abre a página da HUD no GitHub da JATF2: lá, clique em JATF2_HUD_v1.zip",
+    "Abra o arquivo baixado e arraste a pasta jatf2hud para Team Fortress 2\\tf\\custom",
+    "Abra o jogo. Se já tiver outra HUD na pasta custom, tire ela antes"
+  ],
+  "changelog": [
+    {
+      "versao": "v1.0",
+      "data": "16/12/2026",
+      "texto": "Primeira versão da HUD da JATF2"
+    }
+  ],
+  "arquivo": "JATF2_HUD_v1.zip",
+  "repo": "https://github.com/jatf2br-tf/jatf2-hud",
+  "prints": [
+    {
+      "img": "jogo-engineer",
+      "legenda": "Em jogo: vida no losango, munição e killfeed"
+    },
+    {
+      "img": "jogo-soldier",
+      "legenda": "Vida baixa: o losango e o número ficam vermelhos"
+    },
+    {
+      "img": "menu",
+      "legenda": "Menu principal com a cara da JATF2"
+    },
+    {
+      "img": "atalhos",
+      "legenda": "Painel Atalhos da HUD"
+    },
+    {
+      "img": "classes",
+      "legenda": "Seleção de classe"
+    }
+  ],
+  "pagina": "https://github.com/jatf2br-tf/jatf2-hud/releases/latest"
+}

@@ -1,0 +1,176 @@
+{
+  "parceiros": [
+    {
+      "nome": "Brasil Fortress",
+      "logo": "brasil-fortress",
+      "desde": "2017",
+      "tags": [
+        "Competitivo",
+        "Jump Cup"
+      ],
+      "descricao": "Organização sul-americana de TF2 com foco no competitivo, com Jump Cup e eventos de Halloween.",
+      "links": [
+        {
+          "tipo": "discord",
+          "rotulo": "Discord",
+          "url": "https://discord.gg/eTD4fg2"
+        }
+      ]
+    },
+    {
+      "nome": "TF2 Maníacos",
+      "logo": "tf2-maniacos",
+      "desde": "2023",
+      "tags": [
+        "Casual",
+        "MvM"
+      ],
+      "descricao": "Comunidade noob friendly que joga junto em call: casual, servidores de comunidade, MvM e uns comps de vez em quando.",
+      "links": [
+        {
+          "tipo": "discord",
+          "rotulo": "Discord",
+          "url": "https://discord.gg/3rxzPUAmQE"
+        }
+      ]
+    },
+    {
+      "nome": "Moriya MvM",
+      "logo": "moriya",
+      "desde": "2021",
+      "tags": [
+        "MvM",
+        "PvE"
+      ],
+      "descricao": "MvM custom do Rishi_LockeD, com mapas diferentes, MvM reverso (você joga de robô) e até VSH e Dodgeball adaptados.",
+      "links": [
+        {
+          "tipo": "discord",
+          "rotulo": "Discord",
+          "url": "https://discord.gg/GS89Z2cBFm"
+        }
+      ]
+    },
+    {
+      "nome": "Vovô Fortress",
+      "logo": "vovo",
+      "desde": "2025",
+      "tags": [
+        "MvM",
+        "100 players"
+      ],
+      "descricao": "Servidores custom de MvM e partidas com 100 jogadores. Aceitam sugestão de mapa.",
+      "links": [
+        {
+          "tipo": "discord",
+          "rotulo": "Discord",
+          "url": "https://discord.gg/byFA5EU4bH"
+        },
+        {
+          "tipo": "servidor",
+          "rotulo": "Servidores",
+          "url": "https://vovo.tf/#servidores"
+        }
+      ]
+    },
+    {
+      "nome": "Goiaba Fortress",
+      "logo": "goiaba",
+      "desde": "2026",
+      "tags": [
+        "4fun",
+        "Comunidade"
+      ],
+      "descricao": "Comunidade do youtuber Goiaba TF2: partidas, eventos, sorteios, memes e zoeira.",
+      "links": [
+        {
+          "tipo": "discord",
+          "rotulo": "Discord",
+          "url": "https://discord.gg/uzEKX9US5v"
+        },
+        {
+          "tipo": "steam",
+          "rotulo": "Steam",
+          "url": "https://steamcommunity.com/groups/goiabaOFCbr"
+        },
+        {
+          "tipo": "youtube",
+          "rotulo": "YouTube",
+          "url": "https://www.youtube.com/@Goiaba-TF2"
+        }
+      ]
+    }
+  ],
+  "streamers": [
+    {
+      "nome": "Legão TV",
+      "logo": "legaotv",
+      "descricao": "Mister Lego, o Galvão Bueno do TF2. Narra jogos com foco no competitivo.",
+      "links": [
+        {
+          "tipo": "twitch",
+          "url": "https://www.twitch.tv/legaotv"
+        },
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@legaotv"
+        }
+      ]
+    },
+    {
+      "nome": "Goiaba",
+      "logo": "goiaba",
+      "descricao": "Vídeos e lives de TF2, com vídeo novo toda segunda.",
+      "links": [
+        {
+          "tipo": "youtube",
+          "url": "https://www.youtube.com/@Goiaba-TF2"
+        }
+      ]
+    },
+    {
+      "nome": "Sprevan",
+      "logo": "sprevan",
+      "descricao": "TF2, casual e gameplay.",
+      "links": [
+        {
+          "tipo": "twitch",
+          "url": "https://www.twitch.tv/sprevann"
+        }
+      ]
+    },
+    {
+      "nome": "nottblackk",
+      "logo": "nottblackk",
+      "descricao": "",
+      "links": [
+        {
+          "tipo": "twitch",
+          "url": "https://www.twitch.tv/nottblackk"
+        }
+      ]
+    },
+    {
+      "nome": "kiitoliroo",
+      "logo": "kiitoliroo",
+      "descricao": "",
+      "links": [
+        {
+          "tipo": "twitch",
+          "url": "https://www.twitch.tv/kiitoliroo"
+        }
+      ]
+    },
+    {
+      "nome": "adamgabs",
+      "logo": "adamgabs",
+      "descricao": "",
+      "links": [
+        {
+          "tipo": "twitch",
+          "url": "https://www.twitch.tv/adamgabs"
+        }
+      ]
+    }
+  ]
+}

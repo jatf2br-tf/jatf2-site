@@ -1,0 +1,44 @@
+{
+  "nome": "JATF2",
+  "nomeCompleto": "Jogadores Anônimos de TF2",
+  "url": "https://jatf2.pages.dev",
+  "descricao": "Comunidade brasileira de Team Fortress 2 para jogar casual, bater papo e fazer amigos. Lives na Twitch e no YouTube, Discord, servidores recomendados e HUD própria.",
+  "redes": [
+    {
+      "id": "discord",
+      "nome": "Discord",
+      "rotulo": "discord.gg/KF57TmN",
+      "url": "https://discord.com/invite/KF57TmN",
+      "principal": true,
+      "desc": "A resenha de todo dia e as noites de jogo"
+    },
+    {
+      "id": "twitch",
+      "nome": "Twitch",
+      "rotulo": "jatf2channel",
+      "url": "https://www.twitch.tv/jatf2channel",
+      "desc": "Lives casuais e campeonatos da cena BR"
+    },
+    {
+      "id": "youtube",
+      "nome": "YouTube",
+      "rotulo": "@jatf2channel145",
+      "url": "https://www.youtube.com/@jatf2channel145",
+      "desc": "Q&As e lives completas"
+    },
+    {
+      "id": "tiktok",
+      "nome": "TikTok",
+      "rotulo": "@jatf2channel",
+      "url": "https://www.tiktok.com/@jatf2channel",
+      "desc": "Os melhores momentos em vídeo curto"
+    },
+    {
+      "id": "steam",
+      "nome": "Grupo Steam",
+      "rotulo": "JATF2",
+      "url": "https://steamcommunity.com/groups/JATF2",
+      "desc": "Grupo da comunidade na Steam"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "nome": "ZM BRASIL #04 | TURBINE VIP/ADM TOP10",
+    "endereco": "131.196.196.197:27610",
+    "modo": "Turbine",
+    "regiao": "Brasil",
+    "descricao": "Turbine com VIP e ADM pro top 10. Partida rápida e caótica, ótima pra aquecer com a galera.",
+    "pagina": "https://varq.net/pt/servers/team-fortress-2/131.196.196.197:27610"
+  },
+  {
+    "nome": "ZM BRASIL #03 | 10 MvM | LOJA",
+    "endereco": "131.196.196.197:27480",
+    "modo": "MvM",
+    "regiao": "Brasil",
+    "descricao": "Mann vs. Machine com 10 jogadores e loja. Bom pra juntar a comunidade contra os robôs.",
+    "pagina": "https://varq.net/pt/servers/team-fortress-2/131.196.196.197:27480"
+  },
+  {
+    "nome": "GOIABA OFICIAL┃BRASIL 2.0",
+    "endereco": "sv.vovo.tf:27020",
+    "modo": "4fun",
+    "regiao": "Brasil",
+    "descricao": "4fun | Comunidade",
+    "pagina": ""
+  },
+  {
+    "tipo": "rede",
+    "nome": "Rede Vovô Fortress",
+    "modo": "Rede",
+    "regiao": "Brasil",
+    "descricao": "Vários servidores brasileiros de TF2 num lugar só. Escolha o modo e entre.",
+    "link": "https://vovo.tf/#servidores",
+    "rotulo": "Ver servidores da rede"
+  }
+]
