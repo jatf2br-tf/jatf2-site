@@ -470,6 +470,7 @@ ${destaque('Mais baratos na troca', top(comTroca.filter((i) => i.nome !== 'Mann 
 <div class="moeda" role="group" aria-label="Mostrar valores em"><button type="button" data-moeda="brl" aria-pressed="true">R$</button><button type="button" data-moeda="ref" aria-pressed="false">ref</button><button type="button" data-moeda="usd" aria-pressed="false">US$</button><button type="button" data-moeda="chave" aria-pressed="false">chaves</button></div>
 </div>
 </div>
+<p class="nota limite-dados">A lista traz os 120 itens mais populares da Steam, os lançamentos e clássicos da comunidade, não o Mercado inteiro: a Steam limita as consultas. Preços atualizados uma vez por dia. <a href="#h-metodo">Entenda</a></p>
 <p class="nota" aria-live="polite" id="contagem">${precos.itens.length} itens</p>
 <ol class="itens" id="itens" data-refbrl="${REF_BRL}" data-chaveref="${precos.chave.bptfRef}" data-usdbrl="${precos.chave.steamUSD ? precos.chave.steamUSD / precos.chave.steamBRL : ''}">
 ${precos.itens.map(linhaItem).join('\n')}
@@ -501,7 +502,8 @@ ${precos.itens.map(linhaItem).join('\n')}
 
 <section class="band alt cta-com" aria-labelledby="h-cta"><div class="w dois">
 <div class="bloco"><h2 id="h-cta">Troca com a galera</h2><p class="lead">Quer saber se o preço é justo, achar alguém pra trocar ou mostrar seu unusual novo? A resenha acontece no Discord da JATF2.</p><div class="acoes">${btnDiscord()}</div></div>
-<div class="bloco"><h3>De onde vêm os números</h3><ul class="lista-ok"><li>Steam: preço mediano de venda em reais e vendas nas últimas 24 horas, do Mercado da Comunidade</li><li>Troca: preço sugerido pelo backpack.tf, convertido em reais pela chave do dia</li><li>Dólar: pela cotação que a própria Steam usa, comparando o preço da chave em reais e em dólar</li><li>Histórico: guardado pela JATF2 a cada atualização</li></ul><p class="nota">Preço é referência, não recomendação de compra ou venda. Dados de mercado da Steam e da comunidade do backpack.tf, sem vínculo com a Valve.</p></div>
+<div class="bloco" id="h-metodo"><h3>De onde vêm os números</h3><ul class="lista-ok"><li>Steam: preço mediano de venda em reais e vendas nas últimas 24 horas, do Mercado da Comunidade</li><li>Troca: preço sugerido pelo backpack.tf, convertido em reais pela chave do dia</li><li>Dólar: pela cotação que a própria Steam usa, comparando o preço da chave em reais e em dólar</li><li>Histórico: guardado pela JATF2 a cada atualização</li></ul>
+<h3>Por que nem todo item aparece</h3><ul class="lista-ok"><li>A Steam não oferece uma lista completa de preços e limita quantas consultas cada site pode fazer por minuto. Por isso a página acompanha uma seleção, não o Mercado inteiro</li><li>A seleção junta os 120 itens mais populares do Mercado no dia, os 15 lançamentos mais recentes e clássicos escolhidos pela JATF2</li><li>Os preços são atualizados uma vez por dia, de manhã. Durante o dia o valor real no Mercado pode mudar</li><li>Itens fora do Mercado (como muitas provocações) mostram só o preço da troca. Unusuals e tintas de guerra variam por efeito e desgaste, então podem aparecer sem preço de troca</li></ul><p class="nota">Preço é referência, não recomendação de compra ou venda. Dados de mercado da Steam e da comunidade do backpack.tf, sem vínculo com a Valve.</p></div>
 </div></section>
 
 <dialog id="det" class="det" aria-labelledby="det-nome">
