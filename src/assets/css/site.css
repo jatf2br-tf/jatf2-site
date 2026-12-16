@@ -431,3 +431,7 @@ svg.bar-dif .fundo{fill:var(--aco)}svg.bar-dif .mais{fill:var(--dourado)}svg.bar
 .dest-vazio{color:var(--cinza);font-size:15px;margin:10px 0 0}
 .selo-novo{font-style:normal;font-family:var(--numero);font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--grafite);background:var(--verde);border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:1px}
 .item .nome small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bloco ul + h3{margin-top:22px}
+.limite-dados{margin:4px 0 0;max-width:72ch}
+.limite-dados a{color:var(--amarelo)}
+#h-metodo{scroll-margin-top:90px}
