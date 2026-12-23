@@ -46,4 +46,33 @@
     f.loading = 'lazy';
     capa.replaceWith(f);
   });
+
+  // Link "Instalar app" no rodapé. Some quando o site já está aberto como app
+  const caixa = document.querySelector('.instalar');
+  if (caixa && !matchMedia('(display-mode: standalone)').matches && !navigator.standalone) {
+    const botao = caixa.querySelector('button');
+    const ajuda = caixa.querySelector('p');
+    let convite = null;
+    caixa.hidden = false;
+    addEventListener('beforeinstallprompt', (e) => {
+      // sem preventDefault: o aviso automático do navegador continua aparecendo
+      convite = e;
+    });
+    addEventListener('appinstalled', () => { caixa.hidden = true; });
+    botao.addEventListener('click', async () => {
+      if (convite) {
+        const c = convite;
+        convite = null; // cada convite só pode ser usado uma vez
+        c.prompt();
+        return;
+      }
+      // Sem convite do navegador (iPhone, Firefox ou já instalado): mostra o caminho
+      const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+      ajuda.textContent = ios
+        ? 'No iPhone: toque em Compartilhar e depois em "Adicionar à Tela de Início".'
+        : 'Abra o menu do navegador e toque em "Instalar app" ou "Adicionar à tela inicial". Se já instalou, procure por JATF2 na lista de apps.';
+      ajuda.hidden = !ajuda.hidden;
+      botao.setAttribute('aria-expanded', String(!ajuda.hidden));
+    });
+  }
 }
