@@ -31,7 +31,7 @@ const PAGINAS = [
   { slug: 'precos', nome: 'Preços de itens' },
   { slug: 'jogos', nome: 'Mini games' },
 ];
-const link = (slug) => (PREVIEW ? `${slug || 'index'}.html` : `/${slug ? slug + '/' : ''}`);
+const link = (slug) => (PREVIEW ? `${(slug || 'index').replace(/\//g, '-')}.html` : `/${slug ? slug + '/' : ''}`);
 const VERSAO = {};
 const hashDe = (p) => VERSAO[p] ??= require('crypto').createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'src/assets', p))).digest('hex').slice(0, 10);
 // css e js levam ?v=<hash do conteúdo>: o navegador baixa de novo sempre que o arquivo muda
@@ -55,6 +55,7 @@ const IC = {
   baixar: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
   play: '<path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/>',
   externo: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  jogo: '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4M16 11.5h.01M18.5 13.5h.01"/>',
 };
 const ic = (k, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra}>${IC[k]}</svg>`;
 
@@ -125,6 +126,12 @@ ${slug === '' ? '' : `<h2 class="sr">Redes da JATF2</h2>\n${blocoRedes()}`}
 <nav class="barra" aria-label="Redes">${redes.map((r) => ext(r.url, `${ic(r.id)}${esc(r.nome.replace('Grupo ', ''))}`, r.principal ? 'principal' : '')).join('')}</nav>`;
 }
 
+// css e js que só algumas páginas carregam
+const ASSETS_PAG = {
+  'jogos/cade-o-spy': { css: ['jogo.css'], js: ['spy.js'] },
+  'jogos/carga': { css: ['carga.css'], js: ['carga.js'] },
+};
+
 function pagina({ slug, titulo, descricao, corpo, jsonld = [] }) {
   const tituloCompleto = slug ? `${titulo} | JATF2` : titulo;
   const org = {
@@ -159,19 +166,17 @@ function pagina({ slug, titulo, descricao, corpo, jsonld = [] }) {
 <link rel="manifest" href="${PREVIEW ? 'site.webmanifest' : '/site.webmanifest'}">
 <link rel="preload" href="${asset('fonts/bungee-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${asset('fonts/rubik-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${asset('css/site.css')}">${slug === 'jogos' ? `
-<link rel="stylesheet" href="${asset('css/jogo.css')}">` : ''}
+<link rel="stylesheet" href="${asset('css/site.css')}">${(ASSETS_PAG[slug]?.css || []).map((f) => `\n<link rel="stylesheet" href="${asset('css/' + f)}">`).join('')}
 ${ld}
 </head>
 <body data-raiz="${PREVIEW ? '' : '/'}">
-${cabecalho(slug)}
+${cabecalho(slug.split('/')[0])}
 <main id="conteudo">
 ${corpo}
 </main>
 ${rodape(slug)}
 <script src="${asset('js/site.js')}" defer></script>${slug === 'precos' ? `
-<script src="${asset('js/precos.js')}" defer></script>` : ''}${slug === 'jogos' ? `
-<script src="${asset('js/spy.js')}" defer></script>` : ''}
+<script src="${asset('js/precos.js')}" defer></script>` : ''}${(ASSETS_PAG[slug]?.js || []).map((f) => `\n<script src="${asset('js/' + f)}" defer></script>`).join('')}
 </body>
 </html>
 `;
@@ -233,6 +238,7 @@ ${palco}
 <a class="card" href="${link('historia')}"><span class="ic">${ic('historia')}</span><h3>Nossa história</h3><p>De grupo de amigos a comunidade.</p><span class="seta">Conhecer a história</span></a>
 <a class="card" href="${link('servidores')}"><span class="ic">${ic('servidor')}</span><h3>Onde jogar</h3><p>Oficiais, brasileiros e competitivo.</p><span class="seta">Ver onde jogar</span></a>
 <a class="card" href="${link('precos')}"><span class="ic">${ic('preco')}</span><h3>Preços de itens</h3><p>Steam × troca, em reais, ref e chaves.</p><span class="seta">Ver preços</span></a>
+<a class="card" href="${link('jogos')}"><span class="ic">${ic('jogo')}</span><h3>Mini games</h3><p>Ache o Spy e empurre a carga, direto no celular.</p><span class="seta">Jogar agora</span></a>
 </div>
 </div></section>
 
@@ -436,12 +442,12 @@ const cats = [...new Set(precos.itens.map((i) => i.categoria))];
 const quals = [...new Set(precos.itens.map((i) => i.qualidade))];
 const atual = new Date(precos.atualizado).toLocaleString('pt-BR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
 const elencoSprite = fs.readFileSync(path.join(__dirname, 'src/assets/img/elenco-simbolos.svg'), 'utf8').replace('<svg ', '<svg class="sr" aria-hidden="true" focusable="false" ');
-paginas.jogos = pagina({
-  slug: 'jogos',
+paginas['jogos/cade-o-spy'] = pagina({
+  slug: 'jogos/cade-o-spy',
   titulo: 'Cadê o Spy? Mini game de TF2 para o celular',
   descricao: 'Mini game da comunidade JATF2: todos os mercenários parecem do seu time e um deles é o Spy disfarçado. Ache o Spy antes de tomar um backstab e bata seu recorde.',
   corpo: `<header class="band pontos jogo-cab"><div class="w">
-<div class="cab-pag"><span class="kicker"><i aria-hidden="true"></i>Mini games</span>
+<div class="cab-pag"><a class="voltar" href="${link('jogos')}">← Todos os mini games</a>
 <h1>Cadê o <span class="am">Spy?</span></h1>
 <p class="lead">Todo mundo parece do seu time. Um deles não é. Ache o Spy antes de tomar um backstab.</p></div>
 </div></header>
@@ -496,6 +502,92 @@ ${elencoSprite}
 
 </div>
 <div class="spy-extra">
+<p class="nota">Personagens da JATF2, inspirados nas funções do TF2. O recorde fica salvo só neste aparelho.</p>
+${btnDiscord('Mandar meu placar no Discord')}
+</div>
+</div></section>`,
+});
+
+const JOGOS = [
+  { slug: 'jogos/cade-o-spy', nome: 'Cadê o Spy?', char: 'faca', tags: ['Reflexo', '2 min'], desc: 'Todos os mercenários parecem do seu time e um deles é o Spy disfarçado. Ache antes do tempo acabar.', cta: 'Jogar Cadê o Spy?' },
+  { slug: 'jogos/carga', nome: 'Empurra a Carga', char: 'sanduiche', tags: ['Corrida', '1 min'], desc: 'Escolha um mercenário e empurre a carga até o ponto final. Os obstáculos pioram e a velocidade só sobe.', cta: 'Jogar Empurra a Carga' },
+];
+paginas.jogos = pagina({
+  slug: 'jogos',
+  titulo: 'Mini games de TF2 para o celular',
+  descricao: 'Mini games da comunidade JATF2 para jogar no celular: ache o Spy disfarçado e empurre a carga até o ponto final com o seu mercenário.',
+  corpo: `<header class="band pontos jogo-cab"><div class="w">
+<div class="cab-pag"><span class="kicker"><i aria-hidden="true"></i>Mini games</span>
+<h1>Jogue com a <span class="am">JATF2</span></h1>
+<p class="lead">Jogos rápidos de TF2 feitos pela comunidade, para passar o tempo no celular enquanto a próxima partida não começa. Escolha um.</p></div>
+</div></header>
+
+<section class="band jogo-sec" aria-labelledby="h-jogos"><div class="w">
+<h2 id="h-jogos" class="sr">Escolha um jogo</h2>
+${elencoSprite}
+<div class="grade">
+${JOGOS.map((j) => `<a class="card jogo" href="${link(j.slug)}"><span class="ic"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#c-${j.char}"/></svg></span><h3>${j.nome}</h3><p>${j.desc}</p><span class="tags">${j.tags.map((t) => `<span>${t}</span>`).join('')}</span><span class="seta">${j.cta}</span></a>`).join('\n')}
+<div class="card breve"><span class="ic">${ic('jogo')}</span><h3>Mais jogos em breve</h3><p>Tem ideia de mini game? Conta pra gente no Discord.</p></div>
+</div>
+</div></section>`,
+});
+
+paginas['jogos/carga'] = pagina({
+  slug: 'jogos/carga',
+  titulo: 'Empurra a Carga: mini game de TF2 para o celular',
+  descricao: 'Mini game da comunidade JATF2: escolha um mercenário, empurre a carga até o ponto final, pule os obstáculos e aguente a velocidade que só aumenta.',
+  corpo: `<header class="band pontos jogo-cab"><div class="w">
+<div class="cab-pag"><a class="voltar" href="${link('jogos')}">← Todos os mini games</a>
+<h1>Empurra a <span class="am">Carga</span></h1>
+<p class="lead">Escolha um mercenário e empurre a carga até o ponto final. A trilha acelera, os obstáculos pioram e cada um tem um truque.</p></div>
+</div></header>
+
+<section class="band jogo-sec" aria-labelledby="h-jogo"><div class="w">
+<h2 id="h-jogo" class="sr">Jogar Empurra a Carga</h2>
+${elencoSprite}
+<div id="carga">
+
+<div class="cg-tela" id="cg-pick">
+<div class="cg-resumo"><span class="cg-resumo-ic" id="cg-selIc"></span><div><b id="cg-selNome"></b><p id="cg-selDica"></p></div></div>
+<div class="cg-acao">
+<button class="btn" id="cg-go" type="button">${ic('play')}Empurrar!</button>
+<div class="cg-recorde">Recorde<strong id="cg-best">0</strong></div>
+</div>
+<ul class="cg-elenco" id="cg-elenco" aria-label="Escolha quem empurra a carga"></ul>
+<p class="nota">Toque na tela ou aperte espaço para pular. Passe pelos pontos A, B e C até o ponto final. Cada batida custa uma vida.</p>
+</div>
+
+<div class="cg-tela" id="cg-play" hidden>
+<div class="cg-hud">
+<div><span class="k">Vidas</span><span class="cg-vidas" id="cg-vidas"></span></div>
+<div class="mid"><span class="k">Distância</span><span class="v" id="cg-dist">0 m</span></div>
+<div class="right"><span class="k">Velocidade</span><span class="v" id="cg-vel">×1.0</span></div>
+</div>
+<div class="cg-trilho" aria-hidden="true"><i id="cg-fill"></i><b class="m a">A</b><b class="m b">B</b><b class="m c">C</b><b class="m f">F</b></div>
+<div class="cg-palco" id="cg-palco"><canvas id="cg-canvas" role="img" aria-label="Mercenário empurrando a carga numa trilha com obstáculos. Toque para pular."></canvas></div>
+<div class="cg-barra"><p class="nota">Toque na tela para pular.</p><button class="btn sec" id="cg-pause" type="button">Pausar</button></div>
+</div>
+
+<div class="cg-tela" id="cg-over" hidden>
+<h2 id="cg-overTitle">A carga parou</h2>
+<p class="cg-sub" id="cg-overSub"></p>
+<div class="cg-res">
+<div><span class="k">Pontos</span><span class="v" id="cg-oPts">0</span></div>
+<div><span class="k">Distância</span><span class="v" id="cg-oDist">0 m</span></div>
+<div><span class="k">Tempo</span><span class="v" id="cg-oTempo">0:00</span></div>
+<div><span class="k">Vidas que sobraram</span><span class="v" id="cg-oVidas">0</span></div>
+<div class="rec"><span class="k" id="cg-oRecK">Recorde</span><span class="v" id="cg-oBest">0</span></div>
+</div>
+<div class="cg-fim-acoes">
+<button class="btn" id="cg-again" type="button">Jogar de novo</button>
+<button class="btn sec" id="cg-troca" type="button">Trocar de mercenário</button>
+<button class="btn sec" id="cg-copy" type="button">Copiar resultado</button>
+</div>
+<textarea id="cg-share" readonly hidden aria-label="Resultado para copiar"></textarea>
+</div>
+
+</div>
+<div class="cg-extra">
 <p class="nota">Personagens da JATF2, inspirados nas funções do TF2. O recorde fica salvo só neste aparelho.</p>
 ${btnDiscord('Mandar meu placar no Discord')}
 </div>
@@ -603,7 +695,7 @@ const copiar = (de, para) => fs.cpSync(path.join(__dirname, de), path.join(OUT, 
 
 copiar('src/assets', 'assets');
 copiar('src/data', 'data');
-for (const [slug, html] of Object.entries(paginas)) escrever(PREVIEW ? `${slug || 'index'}.html` : `${slug ? slug + '/' : ''}index.html`, html);
+for (const [slug, html] of Object.entries(paginas)) escrever(PREVIEW ? `${slug.replace(/\//g, '-') || 'index'}.html` : `${slug ? slug + '/' : ''}index.html`, html);
 escrever('404.html', pagina404);
 escrever('assets/img/favicon.svg', logo('simbolo'));
 escrever('site.webmanifest', JSON.stringify({
@@ -613,7 +705,7 @@ escrever('site.webmanifest', JSON.stringify({
 
 if (!PREVIEW) {
   escrever('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${BASE}/sitemap.xml\n`);
-  escrever('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGINAS.map((p) => `  <url><loc>${canon(p.slug)}</loc><lastmod>${HOJE}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+  escrever('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...PAGINAS, ...JOGOS].map((p) => `  <url><loc>${canon(p.slug)}</loc><lastmod>${HOJE}</lastmod></url>`).join('\n')}\n</urlset>\n`);
   copiar('src/_headers', '_headers');
 }
 console.log(`Site gerado em ${path.relative(process.cwd(), OUT) || '.'}/ (${Object.keys(paginas).length} páginas + 404)`);
