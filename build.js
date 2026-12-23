@@ -123,6 +123,8 @@ function rodape(slug) {
 ${slug === '' ? '' : `<h2 class="sr">Redes da JATF2</h2>\n${blocoRedes()}`}
 <div class="linha"><nav aria-label="Rodapé">${PAGINAS.map((p) => `<a href="${link(p.slug)}">${p.nome}</a>`).join('')}</nav>
 <span>${esc(site.nome)} · ${esc(site.nomeCompleto)}. Comunidade de fãs, sem vínculo com a Valve.</span></div>
+<div class="instalar" hidden><button type="button" data-instalar aria-expanded="false">Instalar app</button>
+<p role="status" hidden></p></div>
 </div></footer>
 <nav class="barra" aria-label="Redes">${redes.map((r) => ext(r.url, `${ic(r.id)}${esc(r.nome.replace('Grupo ', ''))}`, r.principal ? 'principal' : '')).join('')}</nav>`;
 }
