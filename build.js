@@ -17,6 +17,7 @@ const { parceiros, streamers } = ler('parceiros.json');
 const hud = ler('hud.json');
 const videos = ler('videos.json').sort((a, b) => a.data.localeCompare(b.data));
 const historia = ler('historia.json');
+const equipe = ler('equipe.json');
 const BASE = site.url.replace(/\/$/, '');
 const HOJE = new Date().toISOString().slice(0, 10);
 
@@ -312,6 +313,7 @@ const blocoVideo = (v, i) => `<article class="video" aria-labelledby="v-${i}">
 <div class="perguntas">${v.perguntas.map((q) => `<details><summary>${esc(q.p)}</summary><div class="r"><p>${esc(q.r)}</p>${ext(`https://youtu.be/${v.id}?t=${q.t}`, `Ver no vídeo em ${mmss(q.t)}`)}</div></details>`).join('')}</div>
 </div>
 </article>`;
+const foto = (m, t) => `<img class="foto" src="${asset(`img/equipe-${m.foto}.png`)}" alt="" width="${t}" height="${t}" loading="lazy">`;
 paginas.historia = pagina({
   slug: 'historia',
   titulo: 'História da JATF2 e vídeos de perguntas e respostas',
@@ -327,7 +329,12 @@ paginas.historia = pagina({
 <h2 id="h-linha">Linha do tempo</h2>
 <ol class="tempo">${historia.map((h) => `<li><span class="q">${esc(h.quando)}</span><span class="m" aria-hidden="true"></span><p>${esc(h.texto)}</p></li>`).join('')}</ol>
 </div></section>
-<section class="band" aria-labelledby="h-qa"><div class="w">
+<section class="band" aria-labelledby="h-equipe"><div class="w">
+<h2 id="h-equipe">Quem faz a JATF2</h2>
+<div class="pai">${foto(equipe.destaque, 180)}<div><p class="pai-titulo">${esc(equipe.destaque.titulo)}</p><h3>${esc(equipe.destaque.nome)}</h3><p>${esc(equipe.destaque.texto)}</p></div></div>
+${equipe.grupos.map((g) => `<h3 class="grupo">${esc(g.titulo)}</h3><ul class="equipe">${g.membros.map((m) => `<li class="card">${foto(m, 112)}<h4>${esc(m.nome)}</h4><p>${esc(m.texto)}</p></li>`).join('')}</ul>`).join('')}
+</div></section>
+<section class="band alt" aria-labelledby="h-qa"><div class="w">
 <h2 id="h-qa">Perguntas e respostas</h2>
 <p class="lead">A galera fundadora conta como tudo começou. Abra cada pergunta pra ler o resumo ou pule direto pro trecho do vídeo.</p>
 ${videos.map(blocoVideo).join('\n')}
