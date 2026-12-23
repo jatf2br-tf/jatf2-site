@@ -435,3 +435,12 @@ svg.bar-dif .fundo{fill:var(--aco)}svg.bar-dif .mais{fill:var(--dourado)}svg.bar
 .limite-dados{margin:4px 0 0;max-width:72ch}
 .limite-dados a{color:var(--amarelo)}
 #h-metodo{scroll-margin-top:90px}
+
+/* Mini games: voltar para a lista e cards dos jogos */
+.voltar{display:inline-flex;gap:8px;align-items:center;color:var(--nevoa);font-weight:500;text-decoration:none;min-height:44px}
+.voltar:hover{color:var(--amarelo)}
+.card.jogo .ic{width:72px;height:72px;border-radius:16px}
+.card.jogo .ic svg{width:52px;height:52px}
+.card .tags{display:flex;gap:8px;flex-wrap:wrap}
+.card .tags span{font-family:var(--numero);font-size:13px;font-weight:700;color:var(--nevoa);border:2px solid var(--aco);border-radius:999px;padding:2px 10px}
+.card.breve{border-style:dashed}

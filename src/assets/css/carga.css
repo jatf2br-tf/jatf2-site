@@ -1,0 +1,48 @@
+/* JATF2 — mini game "Empurra a Carga". Usa os tokens e os botões do site.css; tudo sob #carga. */
+#carga{max-width:640px;width:100%;display:grid;gap:20px;scroll-margin-top:128px}
+#carga .cg-tela{display:grid;gap:18px}
+#carga .cg-resumo{display:flex;align-items:center;gap:16px;background:var(--carvao);border:2px solid var(--amarelo);border-radius:var(--r-md);padding:14px 16px}
+#carga .cg-resumo-ic{flex:none;width:64px;height:64px;border-radius:14px;background:var(--grafite);display:grid;place-items:center}
+#carga .cg-resumo-ic svg{width:52px;height:52px}
+#carga .cg-resumo b{font-family:var(--titulo);font-weight:400;font-size:24px;color:var(--amarelo);text-transform:uppercase}
+#carga .cg-resumo p{color:var(--nevoa);font-size:16px;line-height:1.4}
+#carga .cg-acao{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#carga .cg-recorde{font-family:var(--numero);color:var(--nevoa);font-size:14px;line-height:1.2;text-align:right}
+#carga .cg-recorde strong{display:block;font-size:28px;color:var(--giz);font-variant-numeric:tabular-nums}
+#carga .cg-elenco{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#carga .cg-op{width:100%;display:flex;align-items:center;gap:8px;background:var(--carvao);border:2px solid var(--aco);border-radius:var(--r-md);padding:6px 10px 6px 6px;min-height:52px;cursor:pointer;color:var(--giz);font-family:var(--numero);font-weight:700;font-size:14px;text-align:left}
+#carga .cg-op svg{width:36px;height:36px;flex:none}
+#carga .cg-op:hover{border-color:var(--cinza)}
+#carga .cg-op[aria-pressed=true]{border-color:var(--amarelo);background:#2a2610}
+
+#carga .cg-hud{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:8px;font-family:var(--numero)}
+#carga .cg-hud .k{display:block;font-size:11px;letter-spacing:.14em;color:var(--cinza);text-transform:uppercase}
+#carga .cg-hud .v{display:block;font-size:24px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+#carga .cg-hud .mid{text-align:center}
+#carga .cg-hud .right{text-align:right}
+#carga .cg-vidas{display:inline-flex;gap:6px;height:26px;align-items:center}
+#carga .cg-vidas svg{width:20px;height:20px;fill:var(--amarelo);stroke:var(--amarelo);stroke-width:1.5}
+#carga .cg-vidas svg.lost{fill:transparent;stroke:var(--cinza)}
+#carga .cg-trilho{position:relative;height:12px;background:var(--carvao);border-radius:999px}
+#carga .cg-trilho i{position:absolute;inset:0;border-radius:999px;background:var(--amarelo);transform-origin:left;transform:scaleX(0)}
+#carga .cg-trilho .m{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;display:grid;place-items:center;font-family:var(--numero);font-weight:700;font-size:11px;line-height:1;background:var(--grafite);color:var(--giz);border:2px solid var(--aco);border-radius:50%}
+#carga .cg-trilho .a{left:25%}
+#carga .cg-trilho .b{left:50%}
+#carga .cg-trilho .c{left:75%}
+#carga .cg-trilho .f{left:100%;border-color:var(--amarelo);color:var(--amarelo)}
+#carga .cg-trilho{margin-right:11px}
+#carga .cg-palco{position:relative;width:100%;aspect-ratio:420/250;background:var(--grafite);border:2px solid var(--aco);border-radius:var(--r-md);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+#carga canvas{display:block;width:100%;height:100%}
+#carga .cg-barra{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#carga .cg-barra .btn{min-height:44px;padding:0 18px;font-size:15px}
+
+#carga .cg-res{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#carga .cg-res div{background:var(--carvao);border:2px solid var(--aco);border-radius:var(--r-md);padding:12px 14px}
+#carga .cg-res .k{display:block;font-family:var(--numero);font-size:11px;letter-spacing:.14em;color:var(--cinza);text-transform:uppercase}
+#carga .cg-res .v{display:block;font-family:var(--numero);font-weight:700;font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums}
+#carga .cg-res .rec{grid-column:1/-1;border-color:var(--amarelo)}
+#carga .cg-fim-acoes{display:flex;flex-wrap:wrap;gap:10px}
+#carga #cg-share{width:100%;min-height:76px;background:var(--carvao);color:var(--giz);border:2px solid var(--aco);border-radius:var(--r-md);padding:10px;font:inherit;font-size:14px}
+#carga .cg-sub{color:var(--nevoa)}
+@media (max-width:420px){#carga .cg-elenco{grid-template-columns:repeat(2,1fr)}}
+.cg-extra{max-width:640px;display:grid;gap:12px;justify-items:start}
