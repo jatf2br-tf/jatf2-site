@@ -143,6 +143,10 @@ a.card:hover{border-color:var(--amarelo)}
 .rodape nav{display:flex;flex-wrap:wrap;gap:4px 18px}
 .rodape nav a{color:var(--nevoa);text-decoration:none;padding:8px 0}
 .rodape nav a:hover{color:var(--amarelo)}
+.instalar{font-size:14px;color:var(--cinza)}
+.instalar button{background:none;border:0;padding:8px 0;font:inherit;color:var(--cinza);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.instalar button:hover{color:var(--amarelo)}
+.instalar p{margin:4px 0 0}
 
 /* HUD */
 .hud-tela{aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;position:relative;background:linear-gradient(160deg,#3a3036,#1c1c21 70%);border:2px solid var(--aco);container-type:inline-size}
