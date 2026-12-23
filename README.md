@@ -9,6 +9,7 @@ Site estático da comunidade JATF2. Não tem servidor nem banco de dados, só ar
 | `data/` | **O que você edita no dia a dia**: redes, servidores, HUD, vídeos e linha do tempo |
 | `src/assets/` | CSS, JS, fontes e imagens |
 | `src/data/precos.json` | Tabela de preços, preenchida pela rotina automática |
+| `src/assets/js/spy.js` + `css/jogo.css` | Mini game Cadê o Spy? (página `/jogos/`). Os personagens ficam em `src/assets/img/elenco-simbolos.svg` |
 | `src/_headers` | Cabeçalhos de segurança (CSP, HSTS etc.) |
 | `build.js` | Gera o site em `dist/` a partir de `data/` |
 | `scripts/atualizar-precos.mjs` + `.github/workflows/precos.yml` | Coleta de preços (Steam + backpack.tf) |

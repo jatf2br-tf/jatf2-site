@@ -29,6 +29,7 @@ const PAGINAS = [
   { slug: 'historia', nome: 'História' },
   { slug: 'servidores', nome: 'Onde jogar' },
   { slug: 'precos', nome: 'Preços de itens' },
+  { slug: 'jogos', nome: 'Mini games' },
 ];
 const link = (slug) => (PREVIEW ? `${slug || 'index'}.html` : `/${slug ? slug + '/' : ''}`);
 const VERSAO = {};
@@ -158,7 +159,8 @@ function pagina({ slug, titulo, descricao, corpo, jsonld = [] }) {
 <link rel="manifest" href="${PREVIEW ? 'site.webmanifest' : '/site.webmanifest'}">
 <link rel="preload" href="${asset('fonts/bungee-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${asset('fonts/rubik-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${asset('css/site.css')}">
+<link rel="stylesheet" href="${asset('css/site.css')}">${slug === 'jogos' ? `
+<link rel="stylesheet" href="${asset('css/jogo.css')}">` : ''}
 ${ld}
 </head>
 <body data-raiz="${PREVIEW ? '' : '/'}">
@@ -168,7 +170,8 @@ ${corpo}
 </main>
 ${rodape(slug)}
 <script src="${asset('js/site.js')}" defer></script>${slug === 'precos' ? `
-<script src="${asset('js/precos.js')}" defer></script>` : ''}
+<script src="${asset('js/precos.js')}" defer></script>` : ''}${slug === 'jogos' ? `
+<script src="${asset('js/spy.js')}" defer></script>` : ''}
 </body>
 </html>
 `;
@@ -432,6 +435,73 @@ const precoItem = (i) => (i.steamBRL != null ? brl(i.steamBRL) : i.bptfRef != nu
 const cats = [...new Set(precos.itens.map((i) => i.categoria))];
 const quals = [...new Set(precos.itens.map((i) => i.qualidade))];
 const atual = new Date(precos.atualizado).toLocaleString('pt-BR', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
+const elencoSprite = fs.readFileSync(path.join(__dirname, 'src/assets/img/elenco-simbolos.svg'), 'utf8').replace('<svg ', '<svg class="sr" aria-hidden="true" focusable="false" ');
+paginas.jogos = pagina({
+  slug: 'jogos',
+  titulo: 'Cadê o Spy? Mini game de TF2 para o celular',
+  descricao: 'Mini game da comunidade JATF2: todos os mercenários parecem do seu time e um deles é o Spy disfarçado. Ache o Spy antes de tomar um backstab e bata seu recorde.',
+  corpo: `<header class="band pontos jogo-cab"><div class="w">
+<div class="cab-pag"><span class="kicker"><i aria-hidden="true"></i>Mini games</span>
+<h1>Cadê o <span class="am">Spy?</span></h1>
+<p class="lead">Todo mundo parece do seu time. Um deles não é. Ache o Spy antes de tomar um backstab.</p></div>
+</div></header>
+
+<section class="band jogo-sec" aria-labelledby="h-jogo"><div class="w">
+<h2 id="h-jogo" class="sr">Jogar Cadê o Spy?</h2>
+${elencoSprite}
+<div id="spy">
+
+<div class="spy-tela" id="spy-home">
+<ul class="spy-regras">
+<li><b>1</b><span>Todos os mercenários são da mesma classe. O Spy está disfarçado entre eles.</span></li>
+<li><b>2</b><span>Procure quem pisca ou balança fora do ritmo e toque nele antes do tempo acabar.</span></li>
+<li><b>3</b><span>Fogo amigo ou backstab custa uma vida. Você tem 3. O Pyro queima metade dos suspeitos, 2 vezes por partida.</span></li>
+</ul>
+<ul class="spy-elenco" id="spy-cast" aria-label="Elenco"></ul>
+<div class="spy-acao">
+<button class="btn" id="spy-go" type="button">${ic('play')}Jogar</button>
+<div class="spy-recorde">Recorde<strong id="spy-bestHome">0</strong></div>
+</div>
+</div>
+
+<div class="spy-tela" id="spy-play" hidden>
+<div class="spy-hud">
+<div><span class="k">Rodada</span><span class="v" id="spy-round">1</span></div>
+<div class="mid"><span class="k">Pontos</span><span class="v" id="spy-score">0</span></div>
+<div class="right"><span class="k">Vidas</span><span class="spy-lives" id="spy-lives"></span></div>
+</div>
+<p class="spy-who" id="spy-who"></p>
+<div class="spy-timer" id="spy-timer" role="progressbar" aria-label="Tempo da rodada"><i id="spy-bar"></i></div>
+<div class="spy-frame"><div class="spy-arena" id="spy-arena"></div></div>
+<div class="spy-barra">
+<p class="spy-msg" id="spy-msg" role="status" aria-live="polite"></p>
+<button class="spy-hint" id="spy-hint" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 5 6 7 6 13a6 6 0 0 1-12 0c0-3.5 2.2-5 2.4-8.2C10.6 8 11.8 9.2 12 11c1.3-2.3 1.6-5.3 0-9z" fill="#F7B500"/></svg><span id="spy-hintTxt">Pyro ×2</span></button>
+</div>
+</div>
+
+<div class="spy-tela" id="spy-over" hidden>
+<h2 id="spy-overTitle">Eliminado</h2>
+<p class="spy-sub" id="spy-overSub"></p>
+<div class="spy-res">
+<div><span class="k">Pontos</span><span class="v" id="spy-oScore">0</span></div>
+<div><span class="k">Spies achados</span><span class="v" id="spy-oWins">0</span></div>
+<div class="rec"><span class="k" id="spy-oRecK">Recorde</span><span class="v" id="spy-oBest">0</span></div>
+</div>
+<div class="spy-fim-acoes">
+<button class="btn" id="spy-again" type="button">Jogar de novo</button>
+<button class="btn sec" id="spy-copy" type="button">Copiar resultado</button>
+</div>
+<textarea id="spy-share" readonly hidden aria-label="Resultado para copiar"></textarea>
+</div>
+
+</div>
+<div class="spy-extra">
+<p class="nota">Personagens da JATF2, inspirados nas funções do TF2. O recorde fica salvo só neste aparelho.</p>
+${btnDiscord('Mandar meu placar no Discord')}
+</div>
+</div></section>`,
+});
+
 paginas.precos = pagina({
   slug: 'precos',
   titulo: 'Preços de itens de TF2 em reais: Steam × backpack.tf',
