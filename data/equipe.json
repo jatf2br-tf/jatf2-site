@@ -1,0 +1,65 @@
+{
+  "destaque": {
+    "titulo": "Pai e fundador nº 1 da JATF2",
+    "nome": "God_Maia",
+    "foto": "godmaia",
+    "texto": "Lenda da JATF2, main medic da vida real e a voz mais poderosa do server."
+  },
+  "grupos": [
+    {
+      "titulo": "Chefes do clã",
+      "membros": [
+        {
+          "nome": "Lorenzord",
+          "foto": "lorenzord",
+          "texto": "Chefe de todos e a personalidade mais amigável e receptiva da JATF2. Faz todo mundo se sentir bem. Nossa lenda!"
+        },
+        {
+          "nome": "Pernalista",
+          "foto": "pernalista",
+          "texto": "O cara da JATF2! Nosso chefe, adm e fundador, carismático e divertido, que não nega uma boa partida de TF2."
+        },
+        {
+          "nome": "Adam",
+          "foto": "adam",
+          "texto": "O cara das engenharias e das ideias doidas do servidor. Apesar de ser de exatas, faz hora extra de psicoloco da galera nas calls do Discord."
+        },
+        {
+          "nome": "Luigirod",
+          "foto": "luigirod",
+          "texto": "Encantador dos bots do Discord, adm divertido e zoeiro, que ama o TF2 desde pequeno."
+        }
+      ]
+    },
+    {
+      "titulo": "Adms",
+      "membros": [
+        {
+          "nome": "Guto",
+          "foto": "guto",
+          "texto": "Um dos membros mais antigos e o melhor camera man de TF2 do mundo."
+        },
+        {
+          "nome": "Hefesto",
+          "foto": "hefesto",
+          "texto": "Centenas de MvMs concluídos, o maior minerador de ouro brasileiro do TF2 e adm da JATF2."
+        },
+        {
+          "nome": "Kito",
+          "foto": "kito",
+          "texto": "Proplayer da JATF2, melhor hipotético de todos os tempos e cosplay do Sidney nas horas vagas. Cara humilde e muito divertido, nosso mod master Sidney."
+        }
+      ]
+    },
+    {
+      "titulo": "Fundadores e lendas",
+      "membros": [
+        {
+          "nome": "Thuga",
+          "foto": "thuga",
+          "texto": "Um dos fundadores e lendas. Aparece uma vez por ano, mas é muito amado."
+        }
+      ]
+    }
+  ]
+}
