@@ -237,7 +237,7 @@ ${palco}
 <section class="band" aria-labelledby="h-tem"><div class="w">
 <h2 id="h-tem">Por aqui</h2>
 <div class="grade">
-<a class="card" href="${link('hud')}"><span class="ic">${ic('hud')}</span><h3>HUDs e MODs</h3><p>A HUD da casa, já na v1.0, e os mods da galera.</p><span class="seta">Ver HUDs e MODs</span></a>
+<a class="card" href="${link('hud')}"><span class="ic">${ic('hud')}</span><h3>HUDs e MODs</h3><p>A HUD da casa, já na ${esc(hud.versao)}, e os mods da galera.</p><span class="seta">Ver HUDs e MODs</span></a>
 <a class="card" href="${link('historia')}"><span class="ic">${ic('historia')}</span><h3>Nossa história</h3><p>De grupo de amigos a comunidade.</p><span class="seta">Conhecer a história</span></a>
 <a class="card" href="${link('servidores')}"><span class="ic">${ic('servidor')}</span><h3>Onde jogar</h3><p>Oficiais, brasileiros e competitivo.</p><span class="seta">Ver onde jogar</span></a>
 <a class="card" href="${link('precos')}"><span class="ic">${ic('preco')}</span><h3>Preços de itens</h3><p>Steam × troca, em reais, ref e chaves.</p><span class="seta">Ver preços</span></a>
