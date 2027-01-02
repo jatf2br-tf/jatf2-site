@@ -1,5 +1,34 @@
 [
   {
+    "tipo": "proprio",
+    "nome": "Servidor da JATF2",
+    "endereco": "169.254.247.42:43632",
+    "atualizado": "02/01/2027",
+    "modo": "Nosso servidor",
+    "regiao": "Brasil",
+    "descricao": "O servidor da comunidade está de volta. Rei do Pedaço clássico com bosses de VSH e upgrades, pra jogar junto com a galera.",
+    "destaques": [
+      "KOTH",
+      "Bosses VSH",
+      "Upgrades",
+      "32 vagas"
+    ],
+    "avisos": [
+      [
+        "Tem mods.",
+        "Pode rolar download na primeira vez que você conectar. Aguarda um pouquinho."
+      ],
+      [
+        "Tem bots.",
+        "Ninguém fica jogando sozinho enquanto a galera não chega."
+      ],
+      [
+        "Podem aparecer bugs.",
+        "Achou algum? Avisa no Discord que a gente ajusta."
+      ]
+    ]
+  },
+  {
     "nome": "ZM BRASIL #04 | TURBINE VIP/ADM TOP10",
     "endereco": "131.196.196.197:27610",
     "modo": "Turbine",
