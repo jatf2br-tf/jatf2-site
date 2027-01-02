@@ -239,7 +239,7 @@ ${palco}
 <div class="grade">
 <a class="card" href="${link('hud')}"><span class="ic">${ic('hud')}</span><h3>HUDs e MODs</h3><p>A HUD da casa, já na ${esc(hud.versao)}, e os mods da galera.</p><span class="seta">Ver HUDs e MODs</span></a>
 <a class="card" href="${link('historia')}"><span class="ic">${ic('historia')}</span><h3>Nossa história</h3><p>De grupo de amigos a comunidade.</p><span class="seta">Conhecer a história</span></a>
-<a class="card" href="${link('servidores')}"><span class="ic">${ic('servidor')}</span><h3>Onde jogar</h3><p>Oficiais, brasileiros e competitivo.</p><span class="seta">Ver onde jogar</span></a>
+<a class="card" href="${link('servidores')}"><span class="ic">${ic('servidor')}</span><h3>Onde jogar</h3><p>Servidor da JATF2, oficiais, brasileiros e competitivo.</p><span class="seta">Ver onde jogar</span></a>
 <a class="card" href="${link('precos')}"><span class="ic">${ic('preco')}</span><h3>Preços de itens</h3><p>Steam × troca, em reais, ref e chaves.</p><span class="seta">Ver preços</span></a>
 <a class="card" href="${link('jogos')}"><span class="ic">${ic('jogo')}</span><h3>Mini games</h3><p>Ache o Spy e empurre a carga, direto no celular.</p><span class="seta">Jogar agora</span></a>
 </div>
@@ -348,11 +348,25 @@ ${videos.map(blocoVideo).join('\n')}
 paginas.servidores = pagina({
   slug: 'servidores',
   titulo: 'Onde jogar TF2: servidores recomendados',
-  descricao: 'Servidores brasileiros de Team Fortress 2 recomendados pela comunidade JATF2, com IP para copiar e conexão direta pela Steam, e onde jogar competitivo na América do Sul.',
-  corpo: cabPag('Onde jogar', 'Onde a galera <span class="am">joga</span>', 'Os servidores oficiais e os brasileiros que a comunidade recomenda. Copie o IP ou clique em conectar com a Steam aberta. As regras de cada servidor são dos próprios admins.') +
+  descricao: 'Servidor próprio da JATF2 e servidores brasileiros de Team Fortress 2 recomendados pela comunidade, com IP para copiar e conexão direta pela Steam, e onde jogar competitivo na América do Sul.',
+  corpo: cabPag('Onde jogar', 'Onde a galera <span class="am">joga</span>', 'O servidor da JATF2, os oficiais e os brasileiros que a comunidade recomenda. Copie o IP ou clique em conectar com a Steam aberta. As regras de cada servidor são dos próprios admins.') +
   `<section class="band alt" aria-labelledby="h-srv"><div class="w">
 <h2 id="h-srv" class="sr">Lista de servidores</h2>
 <div class="grade">
+${servidores.filter((s) => s.tipo === 'proprio').map((s) => `<article class="srv proprio">
+<div class="info">
+<div class="modo"><span class="tag">${esc(s.modo)}</span><span class="tag r">${esc(s.regiao)}</span></div>
+<h3>${esc(s.nome)}</h3>
+<p>${esc(s.descricao)}</p>
+<div class="tags">${s.destaques.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
+<div class="ip"><code>connect ${esc(s.endereco)}</code><button type="button" data-copiar="connect ${esc(s.endereco)}" aria-label="Copiar comando de conexão para ${esc(s.nome)}">Copiar</button></div>
+<div class="acoes"><a class="btn" href="steam://connect/${esc(s.endereco)}">Conectar</a>${btnDiscord('Chamar a galera').replace('class="btn"', 'class="btn sec"')}</div>
+</div>
+<div class="avisos"><h4>Antes de entrar</h4>
+<ul>${s.avisos.map(([t, x]) => `<li><span class="dia d-y" aria-hidden="true"></span><span><b>${esc(t)}</b> ${esc(x)}</span></li>`).join('')}</ul>
+<p class="nota"><b>Não conectou?</b> O endereço muda quando o servidor reinicia. Procure por JATF2 no navegador de servidores do jogo ou peça o atual no Discord. Endereço de ${esc(s.atualizado)}.</p>
+</div>
+</article>`).join('\n')}
 <article class="srv oficial">
 <div class="modo"><span class="tag">Onde mais jogamos</span><span class="tag r">Valve</span></div>
 <h3>Servidores oficiais da Valve</h3>
@@ -360,7 +374,7 @@ paginas.servidores = pagina({
 <p class="nota">No TF2: Jogar › Partida casual. Marque os mapas de Payload e chame a galera no Discord.</p>
 <div class="acoes"><a class="btn" href="steam://run/440">Abrir o TF2</a>${btnDiscord('Chamar a galera').replace('class="btn"', 'class="btn sec"')}</div>
 </article>
-${servidores.map((s) => s.tipo === 'rede' ? `<article class="srv">
+${servidores.filter((s) => s.tipo !== 'proprio').map((s) => s.tipo === 'rede' ? `<article class="srv">
 <div class="modo"><span class="tag">${esc(s.modo)}</span><span class="tag r">${esc(s.regiao)}</span></div>
 <h3>${esc(s.nome)}</h3>
 <p>${esc(s.descricao)}</p>

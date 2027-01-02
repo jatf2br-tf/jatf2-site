@@ -39,6 +39,7 @@ Cadastre o site no [Google Search Console](https://search.google.com/search-cons
 ## Tarefas do dia a dia
 
 - **Novo servidor:** acrescente um bloco em `data/servidores.json`.
+- **Endereço do servidor da JATF2 mudou:** em `data/servidores.json`, troque `endereco` e `atualizado` no bloco `proprio`. O endereço 169.254.x.x é da Steam e muda toda vez que o servidor reinicia.
 - **Novo Q&A:** acrescente o vídeo em `data/videos.json`. O `id` é o código depois de `youtu.be/`, e `t` é o segundo em que a pergunta começa.
 - **Lançar a HUD:**
   1. Publique o .zip em *Releases* do GitHub.
