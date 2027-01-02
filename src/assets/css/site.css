@@ -208,6 +208,16 @@ a.card:hover{border-color:var(--amarelo)}
 .srv.vazio{border-style:dashed;place-content:center;text-align:center;justify-items:center;min-height:260px}
 .srv.vazio p{max-width:32ch}
 
+.srv.proprio{grid-column:1/-1;border-color:var(--amarelo);grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px clamp(24px,4vw,48px);padding:clamp(20px,3vw,32px)}
+.srv.proprio .info,.srv.proprio .avisos{display:grid;gap:14px;align-content:start}
+.srv.proprio h3{font-size:clamp(24px,3vw,34px)}
+.srv.proprio h4{font-size:17px;margin:0}
+.srv.proprio ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:16px;color:var(--nevoa)}
+.srv.proprio li{display:flex;gap:12px;align-items:baseline}
+.srv.proprio li .dia{flex:none}
+.srv.proprio b{color:var(--giz)}
+.srv.proprio .ip code{white-space:normal;overflow:visible}
+
 /* Preços */
 .filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
 .filtros label{display:grid;gap:6px;font-size:14px;color:var(--nevoa);flex:1 1 220px}
